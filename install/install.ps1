@@ -2,10 +2,10 @@
 # Downloads the release archive from GitHub Releases, verifies SHA-256 against
 # SHA256SUMS.txt, and installs it under $env:LOCALAPPDATA\brik64 with a brik64.cmd launcher.
 #
-# Env: BRIK64_VERSION (default 0.1.2), BRIK64_BASE_URL (default GitHub Releases download base)
+# Env: BRIK64_VERSION (default 0.1.3), BRIK64_BASE_URL (default GitHub Releases download base)
 $ErrorActionPreference = 'Stop'
 
-$Version = if ($env:BRIK64_VERSION) { $env:BRIK64_VERSION } else { '0.1.2' }
+$Version = if ($env:BRIK64_VERSION) { $env:BRIK64_VERSION } else { '0.1.3' }
 $BaseUrl = if ($env:BRIK64_BASE_URL) { $env:BRIK64_BASE_URL } else { "https://github.com/brik64/brik64/releases/download" }
 $Tag = "v$Version"
 $Archive = "brik64-cli-$Tag-windows-x64.zip"

@@ -4,13 +4,13 @@
 # against SHA256SUMS.txt, and installs it under ~/.brik64 with a `brik64` launcher.
 #
 # Usage:  curl -fsSL https://raw.githubusercontent.com/brik64/brik64/main/install/install.sh | bash
-# Env:    BRIK64_VERSION   release version without "v" (default: 0.1.2)
+# Env:    BRIK64_VERSION   release version without "v" (default: 0.1.3)
 #         BRIK64_BASE_URL  release download base (default: https://github.com/brik64/brik64/releases/download)
 #         BRIK64_PREFIX    install dir (default: $HOME/.brik64)
 #         BRIK64_BIN_DIR   launcher dir (default: $HOME/.local/bin)
 set -euo pipefail
 
-VERSION="${BRIK64_VERSION:-0.1.2}"
+VERSION="${BRIK64_VERSION:-0.1.3}"
 BASE_URL="${BRIK64_BASE_URL:-https://github.com/brik64/brik64/releases/download}"
 PREFIX="${BRIK64_PREFIX:-$HOME/.brik64}"
 BIN_DIR="${BRIK64_BIN_DIR:-$HOME/.local/bin}"
