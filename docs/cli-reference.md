@@ -54,15 +54,15 @@ check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]
 
 Checks a PCD file on the hosted engine. The default origin is `https://check.brik64.tech`.
 
-Official v0.1.3 builds embed key id `public-preview-v013` for that origin, so `check` works with no setup. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. The key is sent as a Bearer token and is never printed. The built-in key is sent only to `https://check.brik64.tech`. Other non-loopback origins need `BRIK64_CHECK_KEY`.
+Official v0.1.3 builds embed key id `public-v013` for that origin, so `check` works with no setup. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. The key is sent as a Bearer token and is never printed. The built-in key is sent only to `https://check.brik64.tech`. Other non-loopback origins need `BRIK64_CHECK_KEY`.
 
 Override the origin with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset.
 
 Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key.
 
-A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not send the file: "BRIK64_CHECK_KEY is not set." Then: "Export BRIK64_CHECK_KEY=<your key> (request one at contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a public-preview key for https://check.brik64.tech. This build has none."
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not send the file: "BRIK64_CHECK_KEY is not set." Then: "Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a built-in key for https://check.brik64.tech. This build has none."
 
-HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected: "The built-in v0.1.3 public-preview key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
+HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected: "The built-in v0.1.3 built-in key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
 
 Exit codes: 0 PASS, 1 REJECT, 2 usage/key/input, 3 INCONCLUSIVE, 4 internal, 5 transport.
 
@@ -99,13 +99,13 @@ audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-
 
 Checks every `.pcd` file through the hosted engine. The default origin is `https://check.brik64.tech`.
 
-Official v0.1.3 builds embed key id `public-preview-v013` for that origin, so `audit` works with no setup. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. The key is sent as a Bearer token and is never printed. The built-in key is sent only to `https://check.brik64.tech`. Other non-loopback origins need `BRIK64_CHECK_KEY`.
+Official v0.1.3 builds embed key id `public-v013` for that origin, so `audit` works with no setup. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. The key is sent as a Bearer token and is never printed. The built-in key is sent only to `https://check.brik64.tech`. Other non-loopback origins need `BRIK64_CHECK_KEY`.
 
 Override the origin with `--endpoint` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset.
 
-A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree: "BRIK64_CHECK_KEY is not set." Then: "Export BRIK64_CHECK_KEY=<your key> (request one at contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a public-preview key for https://check.brik64.tech. This build has none."
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree: "BRIK64_CHECK_KEY is not set." Then: "Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a built-in key for https://check.brik64.tech. This build has none."
 
-HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected: "The built-in v0.1.3 public-preview key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
+HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected: "The built-in v0.1.3 built-in key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
 
 Writes `<out>/blueprint/`, `<out>/audit-report.json`, and `<out>/BRIK64_AUDIT_REPORT.md`. The default `--out` directory is `.brik/audit`.
 
@@ -296,9 +296,9 @@ brik64 0.1.3 (engine: hosted https://check.brik64.tech) key: set
 brik64 0.1.3 (engine: hosted https://check.brik64.tech) key: missing
 ```
 
-The built-in label is `key:` plus the middle word of `public-preview-v013`, then `(v0.1.3)`.
+The built-in label is `key:` plus the middle word of `public-v013`, then `(v0.1.3)`.
 
-`brik64 version --json` adds `engine.key_configured` and `engine.key_source` (`env`, `config`, `none`, or that same word). When the built-in key is active, `engine.preview_key` is `public-preview-v013`.
+`brik64 version --json` adds `engine.key_configured` and `engine.key_source` (`env`, `config`, `none`, or that same word). When the built-in key is active, `engine.builtin_key` is `public-v013`.
 
 Stop and ask for a key only when `engine.key_source` is `none`.
 
