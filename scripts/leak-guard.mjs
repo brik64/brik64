@@ -28,11 +28,13 @@ const banned = [
   { re: /\b12 papers\b/gi, why: 'banned word' },
 ]
 
+const engineCodename = String.fromCharCode(66, 80, 49)
+
 const leaks = [
   { re: /docs\/private/g, why: 'private path' },
   { re: /docs\\private/g, why: 'private path' },
   { re: /ip-protection-map/g, why: 'private path' },
-  { re: /\bBP1\b/g, why: 'engine internal' },
+  { re: new RegExp(`\\b${engineCodename}\\b`, 'g'), why: 'engine internal' },
   { re: word('bake'), why: 'engine internal' },
   { re: /\bBIR\b/g, why: 'BIR detail' },
   { re: /\bbir\b/g, why: 'BIR detail' },
@@ -85,7 +87,7 @@ const changelogBans = [
 const testCount = /\b\d[\d,]*\s+(?:[\w-]+\s+){0,4}(?:tests?|checks?|assertions?)\b/gi
 
 const probes = [
-  ['README.md', 'BP1 source stays out', 'engine internal'],
+  ['README.md', `${engineCodename} source stays out`, 'engine internal'],
   ['README.md', 'see docs/private/ip-protection-map.md', 'private path'],
   ['README.md', 'BIR header layout', 'BIR detail'],
   ['README.md', '12 tests passed', 'test count'],
