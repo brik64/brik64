@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Markdown lint
+        run: npx --yes markdownlint-cli2@0.24.1 "**/*.md"
+      - name: Link check
+        run: node scripts/check-links.mjs
+      - name: Banned-word check
+        run: node scripts/banned-words.mjs
+      - name: Leak guard
+        run: node scripts/leak-guard.mjs --probes && node scripts/leak-guard.mjs .

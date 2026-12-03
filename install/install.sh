@@ -4,13 +4,25 @@
 # against SHA256SUMS.txt, and installs it under ~/.brik64 with a `brik64` launcher.
 #
 # Usage:  curl -fsSL https://raw.githubusercontent.com/brik64/brik64/main/install/install.sh | bash
-# Env:    BRIK64_VERSION   release version without "v" (default: 0.1.3)
+# Env:    BRIK64_VERSION   release version without "v" (default: 0.1.4)
 #         BRIK64_BASE_URL  release download base (default: https://github.com/brik64/brik64/releases/download)
 #         BRIK64_PREFIX    install dir (default: $HOME/.brik64)
 #         BRIK64_BIN_DIR   launcher dir (default: $HOME/.local/bin)
 set -euo pipefail
 
-VERSION="${BRIK64_VERSION:-0.1.3}"
+VERSION="${BRIK64_VERSION:-0.1.4}"
+# An explicit BRIK64_VERSION pins that release. sort -V is GNU; hosts whose sort
+# rejects -V keep the plain warning (macOS bash 3.2 / BSD sort).
+if [ -n "${BRIK64_VERSION:-}" ] && [ "${BRIK64_VERSION}" != "0.1.4" ]; then
+  warning="brik64 install: WARNING: BRIK64_VERSION=${BRIK64_VERSION} overrides the default 0.1.4. Run 'unset BRIK64_VERSION' to install the latest release."
+  if printf '%s\n' 1 | sort -V >/dev/null 2>&1; then
+    oldest="$(printf '%s\n%s\n' "${BRIK64_VERSION}" "0.1.4" | sort -V | head -n1 || true)"
+    if [ "${oldest}" = "${BRIK64_VERSION}" ]; then
+      warning="${warning} (older than the latest release)"
+    fi
+  fi
+  printf '%s\n' "${warning}" >&2
+fi
 BASE_URL="${BRIK64_BASE_URL:-https://github.com/brik64/brik64/releases/download}"
 PREFIX="${BRIK64_PREFIX:-$HOME/.brik64}"
 BIN_DIR="${BRIK64_BIN_DIR:-$HOME/.local/bin}"
