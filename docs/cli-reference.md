@@ -60,7 +60,7 @@ Override the origin with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin 
 
 Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key.
 
-A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not send the file: "BRIK64_CHECK_KEY is not set." Then: "Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a built-in key for https://check.brik64.tech. This build has none."
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not send the file: `BRIK64_CHECK_KEY is not set.` Then: `Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a built-in key for https://check.brik64.tech. This build has none.`
 
 HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected: "The built-in v0.1.3 built-in key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
 
@@ -103,7 +103,7 @@ Official v0.1.3 builds embed key id `public-v013` for that origin, so `audit` wo
 
 Override the origin with `--endpoint` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset.
 
-A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree: "BRIK64_CHECK_KEY is not set." Then: "Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a built-in key for https://check.brik64.tech. This build has none."
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree: `BRIK64_CHECK_KEY is not set.` Then: `Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a built-in key for https://check.brik64.tech. This build has none.`
 
 HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected: "The built-in v0.1.3 built-in key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
 
