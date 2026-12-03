@@ -1,0 +1,41 @@
+# BRIK64 CLI installer (Windows PowerShell).
+# Downloads the release archive from GitHub Releases, verifies SHA-256 against
+# SHA256SUMS.txt, and installs it under $env:LOCALAPPDATA\brik64 with a brik64.cmd launcher.
+#
+# Env: BRIK64_VERSION (default 0.1.1), BRIK64_BASE_URL (default GitHub Releases download base)
+$ErrorActionPreference = 'Stop'
+
+$Version = if ($env:BRIK64_VERSION) { $env:BRIK64_VERSION } else { '0.1.1' }
+$BaseUrl = if ($env:BRIK64_BASE_URL) { $env:BRIK64_BASE_URL } else { "https://github.com/brik64/brik64/releases/download" }
+$Tag = "v$Version"
+$Archive = "brik64-cli-$Tag-windows-x64.zip"
+$Prefix = Join-Path $env:LOCALAPPDATA 'brik64'
+
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js 20 or newer is required.' }
+if ([int](node -p 'process.versions.node.split(".")[0]') -lt 20) { throw 'Node.js 20 or newer is required.' }
+
+$Tmp = Join-Path ([IO.Path]::GetTempPath()) ("brik64-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $Tmp | Out-Null
+try {
+  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$Tag/$Archive" -OutFile (Join-Path $Tmp $Archive)
+  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$Tag/SHA256SUMS.txt" -OutFile (Join-Path $Tmp 'SHA256SUMS.txt')
+
+  $line = Get-Content (Join-Path $Tmp 'SHA256SUMS.txt') | Where-Object { $_ -match [regex]::Escape($Archive) } | Select-Object -First 1
+  if (-not $line) { throw "$Archive is not listed in SHA256SUMS.txt." }
+  $expected = ($line -split '\s+')[0].ToLower()
+  $actual = (Get-FileHash (Join-Path $Tmp $Archive) -Algorithm SHA256).Hash.ToLower()
+  if ($expected -ne $actual) { throw "SHA-256 mismatch for $Archive. Aborting." }
+  Write-Output "SHA-256 verified: $actual"
+
+  $Dest = Join-Path $Prefix $Tag
+  if (Test-Path $Dest) { Remove-Item -Recurse -Force $Dest }
+  New-Item -ItemType Directory -Path $Dest -Force | Out-Null
+  Expand-Archive -Path (Join-Path $Tmp $Archive) -DestinationPath $Tmp -Force
+  Copy-Item -Recurse -Force (Join-Path $Tmp "brik64-cli-$Tag-windows-x64\*") $Dest
+
+  $Launcher = Join-Path $Prefix 'brik64.cmd'
+  Set-Content -Path $Launcher -Value "@echo off`r`nnode `"$Dest\bin\brik64.cjs`" %*"
+  Write-Output "Installed brik64 $Version to $Dest. Add $Prefix to your PATH, then run: brik64 --version"
+} finally {
+  Remove-Item -Recurse -Force $Tmp -ErrorAction SilentlyContinue
+}
