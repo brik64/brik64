@@ -2,43 +2,76 @@
 
 ## What is this repository?
 
-The showcase for the BRIK64 command line tool. BRIK64 is Software Logic Evidence Infrastructure. The command source is not stored here.
+Public documentation for the BRIK64 CLI. BRIK64 is Software Logic Evidence Infrastructure. The CLI implementation source is not stored here.
 
-## Does validate send my file to a host?
+## Which release is this?
 
-No. `validate` reads the file on this machine and does not send it anywhere.
+[v0.1.2](https://github.com/brik64/brik64/releases/tag/v0.1.2). See the [changelog](CHANGELOG.md).
 
-## Does validate run the rules?
+## How do I install the CLI?
 
-No. `Accepted.` means the description is well formed. The command does not run the rules, and it does not compare edge case expected values with a computed result.
+Linux or macOS:
 
-## Does login contact a host?
+```sh
+curl -fsSL https://dl.brik64.tech/install.sh | bash
+```
 
-No. `login` stores a credential on this machine. It does not print the token.
+Windows (PowerShell):
 
-## Where is the credential stored?
+```powershell
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
+```
 
-In `credentials.json` under `~/.brik64`, or under the directory in `BRIK64_HOME`. The directory and the file are restricted to the current user. See [Configuration](configuration.md).
+Verify with `brik64 version --json`.
 
-## How do I remove the credential?
+## Where is the engine?
 
-Run `brik64 logout`. The command removes the credential file. If none was stored, it says so and exits 0.
+[https://check.brik64.tech](https://check.brik64.tech) is the default hosted engine. There is no local engine.
 
-## Where do I download a binary?
+```sh
+export BRIK64_CHECK_KEY=<key>
+```
 
-CLI binaries are published on [GitHub Releases](https://github.com/brik64/brik64/releases). `./install/install.sh` and `./install/install.ps1` download the archive for your platform and verify it against `SHA256SUMS.txt`. npm, Homebrew, and SDK URLs remain placeholders marked `TEMPORARY` in [LINKS.md](LINKS.md).
+Request a key at [contact@brik64.tech](mailto:contact@brik64.tech). The key is sent as a Bearer token and is never printed. See [Configuration](configuration.md).
 
-## Where are the SDK packages?
+## Does a run upload source code?
 
-They are not in this repository. Install lines in [sdk/README.md](../sdk/README.md) are placeholders. <!-- TEMP -->
+No. Source code is never uploaded. Only `.pcd` files are sent.
 
-## What are the plans?
+`blueprint` writes a local blueprint, does not call the network, and does not read `BRIK64_CHECK_KEY`. `check` sends one `.pcd` file. `audit` sends every `.pcd` file under the path.
 
-Free, Pro, and Enterprise. Paid plans add hash-signed evidence receipts, a verifiable hash for each compiled artifact. This repository does not list prices. Other differences between the plans are not stated here. <!-- TEMP --> See [Plans](plans.md).
+## What does a check result mean?
+
+`check` and `audit` report a technical result against rules R1-R9 (v0.1). This is not a claim of correctness. The client does not evaluate rules and does not generate code.
+
+## What is the audit flow?
+
+```sh
+brik64 init
+brik64 blueprint . --mermaid
+```
+
+Write `.pcd` files in `.brik/pcd/`, then:
+
+```sh
+brik64 audit . --json
+```
+
+## Which commands exist?
+
+`check`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, and `help`. Flags and exit codes are in the [command reference](cli-reference.md).
+
+## Where are the agent skills?
+
+Skills 0.1.2: [`brik64/skills`](https://github.com/brik64/skills#readme).
+
+## Where is the logic library?
+
+[`brik64/brik64-logic`](https://github.com/brik64/brik64-logic#readme). Search and import with `brik64 logic`.
 
 ## What license applies?
 
-The BRIK64 Commercial License. BRIK64 Inc. (Delaware). All rights reserved. No use, copy, modify, or distribute without a written commercial agreement. Documentation is viewable only. The text is a draft pending Comandante legal review. See [LICENSE](../LICENSE).
+The BRIK64 Commercial License. BRIK64 Inc. (Delaware). All rights reserved. No use, copy, modify, or distribute without a written commercial agreement. Documentation is viewable only. See [LICENSE](../LICENSE).
 
 ## How do I report a security issue?
 

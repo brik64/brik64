@@ -1,58 +1,56 @@
 # Getting started
 
-BRIK64 is Software Logic Evidence Infrastructure. You declare logic in a description file. The command checks that file on your machine.
-
-## What you need
-
-- Linux, macOS, or Windows.
-- Node.js 22 or newer when you use a Node.js build of the command.
-- A description file. The shape is in the [command reference](cli-reference.md).
-
-Download URLs on the [README](../README.md) are placeholders. <!-- TEMP --> See [LINKS.md](LINKS.md).
-
-Worked blueprints are in [Use cases](use-cases.md). Agent skills are in [`brik64/skills`](https://github.com/brik64/skills).
+BRIK64 CLI v0.1.2 sends `.pcd` files to the hosted engine at [https://check.brik64.tech](https://check.brik64.tech). There is no local engine.
 
 ## Install
 
-On Linux or macOS:
+Linux or macOS:
 
 ```sh
-./install/install.sh
+curl -fsSL https://dl.brik64.tech/install.sh | bash
 ```
 
-On Windows:
+Windows (PowerShell):
 
 ```powershell
-./install/install.ps1
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
 ```
 
-Both scripts download the signed release archive from GitHub Releases, verify its SHA-256 against `SHA256SUMS.txt`, and install a `brik64` launcher. Node.js 20 or newer is required.
-
-npm and Homebrew lines are also placeholders:
+## Verify
 
 ```sh
-npm install -g example-invalid-brik64
-brew install brik64/tap/brik64
+brik64 version --json
 ```
 
-## First check
-
-Save a description as `description.json`, using a sample from the [command reference](cli-reference.md). Then run:
+## Key
 
 ```sh
-brik64 validate description.json
+export BRIK64_CHECK_KEY=<key>
 ```
 
-`Accepted.` means the file is well formed. The command does not send the file anywhere, and it does not run the rules.
+Request a key at [contact@brik64.tech](mailto:contact@brik64.tech). The key is sent as a Bearer token and is never printed.
 
-## Credential and MCP file
+## Audit a repository
 
 ```sh
-brik64 login --token <token>
-brik64 mcp configure --out mcp.json
-brik64 logout
+brik64 init
+brik64 blueprint . --mermaid
 ```
 
-`login` stores a credential on this machine and does not contact a host. `logout` removes it. `mcp configure` writes a client file and does not contact a host.
+Write `.pcd` files in `.brik/pcd/`.
 
-Client setup for Cursor, Claude Desktop, VS Code, and Grok Bot is in [mcp/README.md](../mcp/README.md).
+```sh
+brik64 audit . --json
+```
+
+Source code is never uploaded. Only `.pcd` files are sent.
+
+`init` and `blueprint` do not call the network. `audit` and `check` use the hosted engine. Results are checked against rules R1-R9 (v0.1). This is not a claim of correctness.
+
+## Next
+
+- [Command reference](cli-reference.md)
+- [Configuration](configuration.md)
+- [Agent skills 0.1.2](https://github.com/brik64/skills#readme)
+- [Use cases](use-cases.md)
+- [Changelog](CHANGELOG.md)

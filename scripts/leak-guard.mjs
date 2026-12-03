@@ -66,7 +66,7 @@ const leaks = [
   { re: /\btrade[- ]secrets?\b/gi, why: 'pre-patent' },
   { re: /PCD-STD/g, why: 'private standard' },
   { re: /BRIK-STD/g, why: 'private standard' },
-  { re: /\.brik\b/g, why: 'unpublished grammar' },
+  // `.brik/` is the public project layout from `brik64 init` (CLI v0.1.2).
   { re: word('sealed'), why: 'pre-patent' },
 ]
 

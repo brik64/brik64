@@ -8,7 +8,7 @@ authors:
   - name: BRIK64 Inc.
 version: 0.1.0
 url: https://brik64.tech
-repository-code: https://github.com/brik64/brik64
+repository-code: https://github.com/brik64/brik64#readme
 abstract: >-
   Software Logic Evidence Infrastructure.
   This record describes the showcase repository for the command line tool.

@@ -54,6 +54,6 @@ Nothing in this release is published to npm, PyPI, crates.io, Go, Homebrew, Scoo
 
 - [Documentation](https://github.com/brik64/brik64/blob/main/docs/README.md)
 - [MCP](https://github.com/brik64/brik64/blob/main/mcp/README.md)
-- [Skills](https://github.com/brik64/skills)
+- [Skills](https://github.com/brik64/skills#readme)
 - [SDKs](https://github.com/brik64/brik64/blob/main/sdk/README.md)
 - [Link registry](https://github.com/brik64/brik64/blob/main/docs/LINKS.md)

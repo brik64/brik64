@@ -10,6 +10,7 @@ const privatePrefixes = [
   'https://github.com/brik64/silent-errors-ai-science',
 ]
 const skipFetch = new Set(['https://x.com/brik64tech', 'https://ub.academia.edu/CarlosPerez'])
+const engineOrigin = 'https://check.brik64.tech'
 const urlPattern = /https:\/\/[A-Za-z0-9._~:/?#@!$&'*+,;=%-]+/g
 const mailPattern = /mailto:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g
 const linkPattern = /\]\(([^)\s]+)\)/g
@@ -160,18 +161,25 @@ function problemsForFile(path, registry) {
   return problems
 }
 
-async function fetchReal(url) {
-  if (url.startsWith('mailto:')) return null
-  if (privatePrefixes.some((p) => url === p || url.startsWith(`${p}/`))) return null
+function skipped(url) {
+  if (url.startsWith('mailto:')) return true
+  // Repository root links use a #readme fragment. Treat that as the same page as the root.
+  if (privatePrefixes.some((p) => url === p || url.startsWith(`${p}/`) || url.startsWith(`${p}#`))) return true
   // X and Academia.edu answer 403 to automated runners. The profile URLs stay in the registry.
-  if (skipFetch.has(url)) return null
-  const response = await fetch(url, {
+  return skipFetch.has(url)
+}
+
+async function fetchReal(url) {
+  if (skipped(url)) return null
+  // The hosted engine origin has no document at /. /health is the live probe.
+  const target = url === engineOrigin ? `${engineOrigin}/health` : url
+  const response = await fetch(target, {
     redirect: 'follow',
     signal: AbortSignal.timeout(20000),
     headers: { 'user-agent': 'brik64-link-check' },
   })
   await response.body?.cancel()
-  if (!response.ok) return `${url} returned ${response.status}`
+  if (!response.ok) return `${target} returned ${response.status}`
   return null
 }
 

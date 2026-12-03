@@ -47,4 +47,4 @@ Before lifting the distribution pause and publishing v0.1.0:
 
 - Public site: [https://brik64.tech](https://brik64.tech)
 - Documentation: [https://docs.brik64.tech](https://docs.brik64.tech)
-- Agent skills: [`brik64/skills`](https://github.com/brik64/skills)
+- Agent skills: [`brik64/skills`](https://github.com/brik64/skills#readme)

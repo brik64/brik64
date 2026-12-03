@@ -4,7 +4,7 @@
 
 Status is `REAL` or `TEMPORARY`. A `TEMPORARY` URL uses the host `example.invalid` and includes `TEMPORARY` in the path.
 
-`REAL` rows under `https://github.com/brik64/brik64`, `https://github.com/brik64/skills`, `https://github.com/brik64/brik64-logic`, and `https://github.com/brik64/silent-errors-ai-science` are BRIK64 repositories. Public CLI documentation and install instructions live in `brik64/brik64` and on `https://docs.brik64.tech/cli`. The link check does not fetch GitHub repository pages, because some are not public yet.
+Repository root links end in `#readme`: [brik64/brik64](https://github.com/brik64/brik64#readme), [brik64/skills](https://github.com/brik64/skills#readme), [brik64/brik64-logic](https://github.com/brik64/brik64-logic#readme), and [brik64/silent-errors-ai-science](https://github.com/brik64/silent-errors-ai-science#readme). Public CLI documentation for v0.1.2 lives in this repository and on <https://docs.brik64.tech/cli>. The hosted engine is <https://check.brik64.tech>.
 
 The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia.edu/CarlosPerez>. Automated runners receive 403 from those hosts.
 
@@ -13,9 +13,12 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | Website | [https://brik64.tech](https://brik64.tech) | REAL | BRIK64 |
 | Agent audit guide | [https://brik64.tech/agents/audit.md](https://brik64.tech/agents/audit.md) | REAL | BRIK64 |
 | GitHub organization | [https://github.com/brik64](https://github.com/brik64) | REAL | BRIK64 |
-| This repository (showcase and public CLI docs) | [https://github.com/brik64/brik64](https://github.com/brik64/brik64) | REAL | BRIK64 |
-| BRIK64 Agent Skills | [https://github.com/brik64/skills](https://github.com/brik64/skills) | REAL | BRIK64 |
-| Draft release v0.1.0 | [https://github.com/brik64/brik64/releases/tag/untagged-8f6ef9808e543038d17f](https://github.com/brik64/brik64/releases/tag/untagged-8f6ef9808e543038d17f) | REAL | BRIK64 |
+| This repository (public CLI docs) | [https://github.com/brik64/brik64#readme](https://github.com/brik64/brik64#readme) | REAL | BRIK64 |
+| BRIK64 Agent Skills 0.1.2 | [https://github.com/brik64/skills#readme](https://github.com/brik64/skills#readme) | REAL | BRIK64 |
+| CLI v0.1.2 release | [https://github.com/brik64/brik64/releases/tag/v0.1.2](https://github.com/brik64/brik64/releases/tag/v0.1.2) | REAL | BRIK64 |
+| Hosted engine | [https://check.brik64.tech](https://check.brik64.tech) | REAL | BRIK64 |
+| Install script (Linux and macOS) | [https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh) | REAL | BRIK64 |
+| Install script (Windows) | [https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1) | REAL | BRIK64 |
 | CI workflow | [https://github.com/brik64/brik64/actions/workflows/ci.yml](https://github.com/brik64/brik64/actions/workflows/ci.yml) | REAL | BRIK64 |
 | Security email | [mailto:contact@brik64.tech](mailto:contact@brik64.tech) | REAL | BRIK64 |
 | Documentation | [https://docs.brik64.tech](https://docs.brik64.tech) | REAL | BRIK64 |
@@ -24,8 +27,8 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | CLI install | [https://docs.brik64.tech/cli-v01/install](https://docs.brik64.tech/cli-v01/install) | REAL | BRIK64 |
 | CLI commands | [https://docs.brik64.tech/cli-v01/commands](https://docs.brik64.tech/cli-v01/commands) | REAL | BRIK64 |
 | CLI logic library | [https://docs.brik64.tech/cli-v01/logic-library](https://docs.brik64.tech/cli-v01/logic-library) | REAL | BRIK64 |
-| BRIK64 logic library | [https://github.com/brik64/brik64-logic](https://github.com/brik64/brik64-logic) | REAL | BRIK64 |
-| Silent-errors research | [https://github.com/brik64/silent-errors-ai-science](https://github.com/brik64/silent-errors-ai-science) | REAL | BRIK64 |
+| BRIK64 logic library | [https://github.com/brik64/brik64-logic#readme](https://github.com/brik64/brik64-logic#readme) | REAL | BRIK64 |
+| Silent-errors research | [https://github.com/brik64/silent-errors-ai-science#readme](https://github.com/brik64/silent-errors-ai-science#readme) | REAL | BRIK64 |
 | Academia.edu author profile | [https://ub.academia.edu/CarlosPerez](https://ub.academia.edu/CarlosPerez) | REAL | BRIK64 |
 | Digital Circuitality I (Zenodo DOI) | [https://doi.org/10.5281/zenodo.17448329](https://doi.org/10.5281/zenodo.17448329) | REAL | BRIK64 |
 | Digital Circuitality II (Zenodo DOI) | [https://doi.org/10.5281/zenodo.17448474](https://doi.org/10.5281/zenodo.17448474) | REAL | BRIK64 |
@@ -61,6 +64,7 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | Badge CI workflow | [https://github.com/brik64/brik64/actions/workflows/ci.yml/badge.svg](https://github.com/brik64/brik64/actions/workflows/ci.yml/badge.svg) | REAL | BRIK64 |
 | Badge status | [https://img.shields.io/badge/status-beta-1D4ED8](https://img.shields.io/badge/status-beta-1D4ED8) | REAL | BRIK64 |
 | Badge version | [https://img.shields.io/badge/version-0.1.0-1D4ED8](https://img.shields.io/badge/version-0.1.0-1D4ED8) | REAL | BRIK64 |
+| Badge version 0.1.2 | [https://img.shields.io/badge/version-0.1.2-1D4ED8](https://img.shields.io/badge/version-0.1.2-1D4ED8) | REAL | BRIK64 |
 | Badge license | [https://img.shields.io/badge/license-commercial-1D4ED8](https://img.shields.io/badge/license-commercial-1D4ED8) | REAL | BRIK64 |
 | Badge platforms | [https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-1D4ED8](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-1D4ED8) | REAL | BRIK64 |
 | Badge Node.js | [https://img.shields.io/badge/node-%3E%3D22-1D4ED8](https://img.shields.io/badge/node-%3E%3D22-1D4ED8) | REAL | BRIK64 |

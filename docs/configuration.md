@@ -1,30 +1,75 @@
 # Configuration
 
-The command keeps its state on the machine where you run it. It does not contact a host during `validate`, `login`, `logout`, or `mcp configure`.
+The hosted engine is [https://check.brik64.tech](https://check.brik64.tech). There is no local engine. Command flags are in the [command reference](cli-reference.md).
 
-## BRIK64_HOME
+## Check key
 
-The credential directory is `~/.brik64` unless `BRIK64_HOME` names another directory.
+Set `BRIK64_CHECK_KEY` before `check` or `audit` against a non-loopback origin. The CLI sends the key as a Bearer token and never prints it.
 
-## Credential file
+```sh
+export BRIK64_CHECK_KEY=<key>
+```
 
-`login` writes `credentials.json` in that directory. The directory and the file are restricted to the current user. `login` does not print the token.
+Request a key at [contact@brik64.tech](mailto:contact@brik64.tech).
 
-Pass the token with `--token`, or pipe one line on standard input. A blank token is rejected.
+You can also set `key_env` or `invite_key` in `.brik/check-client.json`.
 
-`logout` removes `credentials.json`. If no credential was stored, the command says so and still exits 0.
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree. HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`.
 
-## MCP client file
+Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key.
 
-`brik64 mcp configure` writes `mcp.json` in the working directory unless `--out` names another path. If that file already exists, the command stops until you pass `--force`.
+## Engine origin
 
-The server package name and any remote endpoint are placeholders. <!-- TEMP -->
+The default origin is `https://check.brik64.tech`.
 
-- Endpoint: <https://example.invalid/brik64/mcp-TEMPORARY>
-- Server package: <https://example.invalid/brik64/mcp-server-TEMPORARY>
+Override it with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. When those are unset, the CLI uses the origin in `.brik/check-client.json`.
 
-How each client reads a configuration file is in [mcp/README.md](../mcp/README.md).
+## Project layout
 
-## Description file
+`brik64 init` does not call the network. It writes:
 
-`validate` reads a path you pass on the command line. It does not send that file anywhere. The fields it accepts are in the [command reference](cli-reference.md).
+- `.brik/config.json`
+- `.brik/pcd/README.md`
+- `.brik/.gitignore`
+
+It leaves an existing `.brik/check-client.json` in place. It refuses to replace an existing `.brik/config.json` unless `--force` is set (exit 1).
+
+The default profile is `startup`. The default structure is `modular`. Profiles are `startup` and `enterprise`. Structures are `modular` and `flat`.
+
+```sh
+brik64 init --profile enterprise --structure flat --force
+```
+
+## Update checks
+
+`brik64 update` checks for a newer `@brik64/cli` release and verifies SHA-256 integrity before applying. `self-update` is an alias.
+
+Disable checks with any one of:
+
+- `--no-update-check`
+- `BRIK64_NO_UPDATE=1`
+- `update_check: false` in `.brik/config.json`
+
+## Telemetry
+
+The default policy is opt-out, with a first-run notice on a TTY. Transport is a stub in v0.1, and no endpoint is configured. In CI or non-TTY runs, nothing is sent unless that notice was already shown on a TTY.
+
+```sh
+brik64 telemetry status
+brik64 telemetry off
+```
+
+Any one of these disables telemetry immediately:
+
+- `DO_NOT_TRACK=1`
+- `BRIK64_TELEMETRY=0`
+
+`BRIK64_TELEMETRY_ENDPOINT` is optional and unset by default. With it unset, telemetry stays on the stub and sends no outbound traffic.
+
+## Logic library
+
+`brik64 logic` and `brik64 mcp` read [brik64-logic](https://github.com/brik64/brik64-logic#readme).
+
+- `--ref <tag|sha>` pins the ref. The default is `bc57c0e`. `BRIK64_LOGIC_REF` sets the same pin for `mcp`.
+- `--source <dir>`, or `BRIK64_LOGIC_SOURCE` for `mcp`, reads a local brik64-logic directory and does not use the network.
+- `--offline` uses the local cache only and fails if it is missing.

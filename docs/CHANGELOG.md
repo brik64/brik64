@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.2 — 2026-12-03
+
+- Add `brik64 init`, `brik64 audit`, `brik64 blueprint`.
+- Hosted engine by default with `BRIK64_CHECK_KEY`.
+- Removed local engine.
+- Bug fixes.
+
+## 0.1.1
+
+- First public release. Signed binaries.
+
 ## 0.1.0
 
 - Showcase pages for the command line tool.

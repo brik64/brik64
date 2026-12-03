@@ -1,127 +1,119 @@
 <p align="center">
-  <img src="brand/github-readme-banner.png" alt="BRIK64 — Software Logic Evidence Infrastructure">
+  <img src="brand/github-readme-banner.png" alt="BRIK64: Software Logic Evidence Infrastructure">
 </p>
 
 # BRIK64
 
 Software Logic Evidence Infrastructure.
 
-[![status](https://img.shields.io/badge/status-beta-1D4ED8)](#status)
+[![version](https://img.shields.io/badge/version-0.1.2-1D4ED8)](https://github.com/brik64/brik64/releases/tag/v0.1.2)
 [![license](https://img.shields.io/badge/license-commercial-1D4ED8)](LICENSE)
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
 [![CI](https://github.com/brik64/brik64/actions/workflows/ci.yml/badge.svg)](https://github.com/brik64/brik64/actions/workflows/ci.yml)
 
-`brik64/brik64` is the public showcase and documentation repository for the BRIK64 command-line workflow. It explains what BRIK64 is, how the public pieces fit together, and where to install and use the CLI. The CLI implementation source is not stored here.
+Public documentation for the BRIK64 CLI. Release [v0.1.2](https://github.com/brik64/brik64/releases/tag/v0.1.2). The CLI implementation source is not stored here.
 
-## What BRIK64 is, and the problem it addresses
+BRIK64 is an evidence layer for repositories, AI-written code, and software changes. It turns selected requirements and code into structured logic blueprints so a team can inspect critical rules, and see what evidence is missing, before release.
 
-BRIK64 is Software Logic Evidence Infrastructure. It is an evidence layer for repositories, AI-written code, and software changes.
+Review the logic in AI-generated code before it ships.
 
-AI systems can now generate more code than teams can realistically review from raw diffs alone. A small edit can change important behavior. A large refactor can preserve behavior while hiding the change in structure. The problem is not only writing code. The problem is reviewing, explaining, and governing software logic before anyone assumes it is safe to ship.
+## Product flow
 
-BRIK64 turns selected requirements and code into structured logic blueprints. Teams can then inspect how critical rules compose, and what evidence is missing, before release. Review happens on the logic. This is a technical evidence workflow. It is not a substitute for a legal or audit opinion, and it does not promise that a result is free of errors.
+Import, Structure, Govern, Promote.
 
-A public one-line formulation of the same idea: review the logic in AI-generated code before it ships.
+1. **Import.** Point BRIK64 at a repository. The computational core is lifted into a bounded blueprint.
+2. **Structure.** Critical rules become dependencies a person can read.
+3. **Govern.** Constraints and evidence attach to the blueprint. Missing evidence is named.
+4. **Promote.** Review happens on the logic, before release.
 
-## The product flow: Import → Structure → Govern → Promote
+## Public concepts
 
-The product workflow has four named moves:
+- **PCD (Program Circuit Description).** A bounded description of selected software logic: declared inputs and outputs, finite operations, and explicit composition.
+- **Monomers.** Atomic operations in that vocabulary.
+- **Polymers.** Composed logic built from one or more PCDs.
 
-1. **Import** — Point BRIK64 at a repository or a workflow. The computational core is lifted into a bounded blueprint.
-2. **Structure** — Critical rules become dependencies a person can read. Intent no longer lives only in commit messages.
-3. **Govern** — Constraints, profiles, and evidence attach to the blueprint. Missing evidence is named, not guessed.
-4. **Promote** — Review happens on the logic, before release. The trail travels with the artifact.
-
-In short: from a repository to inspectable evidence, in four moves.
-
-## Public concepts: PCD, monomers, and polymers
-
-PCD, monomers, and polymers are the public building blocks of BRIK64.
-
-- **PCD (Program Circuit Description)** is a bounded intermediate format for selected software logic. A PCD is a circuit-shaped blueprint: declared inputs and outputs, finite operations, and explicit composition. It is meant to be read and reviewed before the logic spreads across a system.
-- **Monomers** are the atomic operations in that vocabulary. Each monomer is a small, named unit of work used inside a blueprint.
-- **Polymers** are composed logic built from one or more PCDs. A polymer is how larger behavior is assembled from those bounded pieces.
-
-A typical reading path is: monomer → PCD blueprint → polymer. This README does not treat those words as a completeness claim, a formal endorsement, or an external compliance result.
-
-These public building blocks come from **Digital Circuitality**, published on [Academia.edu](https://ub.academia.edu/CarlosPerez) and on Zenodo:
+These building blocks come from **Digital Circuitality**, published on [Academia.edu](https://ub.academia.edu/CarlosPerez) and on Zenodo:
 
 - [Digital Circuitality I: The Post-Debt Paradigm](https://doi.org/10.5281/zenodo.17448329)
 - [Digital Circuitality II: A Thermodynamic Framework for Computational Systems](https://doi.org/10.5281/zenodo.17448474)
 - [Digital Circuitality III: The Circuit of Coherence](https://doi.org/10.5281/zenodo.17448562)
 - [Digital Circuitality IV: The EVA Algebra](https://doi.org/10.5281/zenodo.17448596)
 
-## The BRIK64 ecosystem
+## Install
 
-The public surface is a set of repositories and a documentation site. This showcase explains how they fit together.
+Linux or macOS:
+
+```sh
+curl -fsSL https://dl.brik64.tech/install.sh | bash
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
+```
+
+Verify:
+
+```sh
+brik64 version --json
+```
+
+## Key
+
+```sh
+export BRIK64_CHECK_KEY=<key>
+```
+
+Request a key at [contact@brik64.tech](mailto:contact@brik64.tech). The hosted engine is [https://check.brik64.tech](https://check.brik64.tech). There is no local engine.
+
+## Audit a repository
+
+```sh
+brik64 init
+brik64 blueprint . --mermaid
+```
+
+Write `.pcd` files in `.brik/pcd/`.
+
+```sh
+brik64 audit . --json
+```
+
+Source code is never uploaded. Only `.pcd` files are sent.
+
+`init` and `blueprint` stay on disk. `check` and `audit` use the hosted engine. A result is checked against rules R1-R9 (v0.1). This is not a claim of correctness.
+
+## Commands
+
+`check`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, `help`.
+
+Flags and exit codes: [command reference](docs/cli-reference.md). Setup: [getting started](docs/getting-started.md).
+
+## Ecosystem
 
 | Piece | Role | Where |
 | --- | --- | --- |
-| CLI | Command-line client for the current v0.1 workflow (`check`, `logic`, `mcp`, and related commands). Public install and usage instructions live in this repository and in the docs. The source of the internal client is not in this repository. | [`brik64/brik64`](https://github.com/brik64/brik64) · [Installation](https://docs.brik64.tech/cli-v01/install) |
-| Agent skills | Instructions for coding agents that help write, check, and work with PCD logic and the CLI. | [`brik64/skills`](https://github.com/brik64/skills) |
-| Logic library | Reusable PCD programs, organized by domain, that the CLI can search, show, and import. | [`brik64/brik64-logic`](https://github.com/brik64/brik64-logic) |
-| Documentation | The public documentation site for the CLI, language concepts, and current status. | [https://docs.brik64.tech](https://docs.brik64.tech) |
-| Research | Open methods work on silent errors in AI-written scientific analysis pipelines. | [`brik64/silent-errors-ai-science`](https://github.com/brik64/silent-errors-ai-science) |
+| CLI | Command-line client v0.1.2. | [`brik64/brik64`](https://github.com/brik64/brik64#readme) |
+| Agent skills | Skills 0.1.2 for coding agents that write and check PCD logic. | [`brik64/skills`](https://github.com/brik64/skills#readme) |
+| Logic library | Reusable PCD programs the CLI can search, show, and import. | [`brik64/brik64-logic`](https://github.com/brik64/brik64-logic#readme) |
+| Hosted engine | Default origin for `check` and `audit`. | [https://check.brik64.tech](https://check.brik64.tech) |
+| Documentation | CLI docs and language concepts. | [https://docs.brik64.tech](https://docs.brik64.tech) |
+| Research | Silent errors in AI-written scientific analysis pipelines. | [`brik64/silent-errors-ai-science`](https://github.com/brik64/silent-errors-ai-science#readme) |
 
-The website for the product is [https://brik64.tech](https://brik64.tech).
+The website is [https://brik64.tech](https://brik64.tech). Worked examples live in [docs/examples](docs/examples/ticket-route.md).
 
-## Releases and downloads
+## Release
 
-The BRIK64 CLI ships as signed, compiled release archives on [GitHub Releases](https://github.com/brik64/brik64/releases) for Linux (x64, arm64), macOS (x64, arm64), and Windows (x64). Each release carries `SHA256SUMS.txt` and Sigstore (cosign) signature bundles. The CLI needs Node.js 20 or newer.
-
-Linux and macOS:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/brik64/brik64/main/install/install.sh | bash
-brik64 --version
-```
-
-Windows (PowerShell): run [`install/install.ps1`](install/install.ps1).
-
-Both installers download the archive for your platform from `https://github.com/brik64/brik64/releases/download`, verify its SHA-256 against `SHA256SUMS.txt`, and install a `brik64` launcher. More detail is in [Installation](https://docs.brik64.tech/cli-v01/install). npm, Homebrew, and SDK packages are not published yet and stay `TEMPORARY` in [LINKS.md](docs/LINKS.md).
-
-## Quickstart
-
-1. Read [What Is BRIK64?](https://docs.brik64.tech/what-is-brik64) and the [CLI overview](https://docs.brik64.tech/cli).
-2. Follow [Installation](https://docs.brik64.tech/cli-v01/install) and this repository ([`brik64/brik64`](https://github.com/brik64/brik64)) once a public install path is published.
-3. Confirm the install with:
-
-   ```sh
-   brik64 version
-   brik64 help
-   ```
-
-4. Browse public command pages under [CLI v0.1](https://docs.brik64.tech/cli-v01/commands). Do not invent commands that `brik64 help` and those pages do not list.
-5. To work with reusable logics, see the [logic library](https://github.com/brik64/brik64-logic) and the [logic-library guide](https://docs.brik64.tech/cli-v01/logic-library).
-6. To work from a coding agent, start with [`brik64/skills`](https://github.com/brik64/skills).
-
-Worked examples of logic-description files in this repository remain under `docs/examples`, for example [ticket-route.md](docs/examples/ticket-route.md). They are illustrations of the description format. They are not a substitute for the live CLI reference.
-
-## Compile to code
-
-Compile and export are not part of the published v0.1 command surface. This showcase does not document a compile command, an output directory, or a sample of generated source. See [blueprints](docs/blueprints.md).
-
-## Status
-
-This is a v0.1 beta. The public CLI package is unpublished. No GitHub Release binaries have been issued. Hosted collaboration, cloud execution, and paid entitlements are not active in v0.1. Public documentation must not imply that those hosted features are in use unless a release note lists their access model and endpoints.
-
-A check against a `.pcd` file reports a technical result for the current rules of v0.1. The standard boundary still applies: this is not a claim of correctness.
-
-## Next versions
-
-In future versions, BRIK64 is planned to emit and compile code with a hash in the supported languages. The planned path is:
-
-reviewed blueprint → emission to a target language → compilation → a reproducible hash linked to the blueprint
-
-That link lets teams check that the compiled output matches the reviewed blueprint. This capability is planned and not part of v0.1.
+[BRIK64 CLI v0.1.2](https://github.com/brik64/brik64/releases/tag/v0.1.2).
 
 ## Roadmap
 
-The following stages describe the planned direction up to v1.0. Scope and ordering may change.
+- **v0.1.2.** `init`, `blueprint`, `audit`, and `check` on the hosted engine, plus agent skills and the logic library.
+- **Next.** Emission and compilation with a reproducible hash, added per target language.
+- **v1.0.** Compilation across supported target languages, the platform where everything is visible, and Team and Enterprise plans.
 
-- **Current beta (v0.1):** CLI `check`, agent skills, and the logic library.
-- **Next (planned):** Emission and compilation with a reproducible hash, added per target language.
-- **v1.0 (planned):** Compilation across all supported target languages, the platform where everything is visible, and paid plans, including Team and Enterprise.
+Compile and export are not commands in v0.1.2. See [blueprints](docs/blueprints.md).
 
 ## License
 

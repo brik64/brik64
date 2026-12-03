@@ -1,201 +1,302 @@
 # Command reference
 
-The command is `brik64`. This page describes what a person runs and the description file the person writes. It does not include the command source.
+`brik64` is the CLI. Release [v0.1.2](https://github.com/brik64/brik64/releases/tag/v0.1.2). These are the only commands.
 
-`validate`, `login`, `logout`, and `mcp configure` do not contact a host.
-
-## Commands
-
-| Command | Exit | What you see |
-| --- | --- | --- |
-| `brik64 --help` | 0 | Usage text. |
-| `brik64` | non-zero | Usage text. |
-| `brik64 validate <file>` | 0 when the file is well formed | `Accepted.` |
-| `brik64 validate <file>` | non-zero when it is not | `Rejected:` plus a field path and a message. |
-| `brik64 login --token <token>` | 0 | `Credential stored on this machine.` |
-| `brik64 login` with one line on standard input | 0 | `Credential stored on this machine.` |
-| `brik64 login` with a blank token | non-zero | A message that a token is required. |
-| `brik64 logout` | 0 | `Credential removed.` or `No credential was stored.` |
-| `brik64 mcp configure [--out <file>]` | 0 | `Wrote <file>`. The default path is `mcp.json`. |
-| `brik64 mcp configure` when the file exists | non-zero | A message to pass `--force`. |
-| Anything else | non-zero | `Unknown command.` and the usage text. |
-
-`login` does not print the token. Pass `--token` or pipe one line on standard input.
-
-## What validate checks
-
-`validate` checks that the description is well formed.
-
-- It reads the file on this machine and does not send it anywhere.
-- It does not run the rules.
-- It does not compare an edge case `expected` object with a computed result.
-- A missing file, a file that is not JSON, an unknown field, or a reference that does not name a declared input or output is rejected.
-
-## Description fields
-
-Schema version: `brik64.logic-description/v1`.
-
-| Field | Role |
-| --- | --- |
-| `schemaVersion` | Must be `brik64.logic-description/v1`. |
-| `name` | A non-empty name. |
-| `purpose` | A non-empty purpose a person can read. |
-| `inputs` | Array of input fields. |
-| `outputs` | Array of output fields. |
-| `rules` | Array of rules. |
-| `steps` | Array of steps. Each step lists rule ids. |
-| `edgeCases` | Array of edge cases. Each one records `input` and `expected`. |
-
-Input fields use `name`, `type`, `required`, `constraints`, and `values`. Output fields use `name`, `type`, and `values`. `values` is only for type `enum`. `required` and `constraints` are only for inputs.
-
-Field types: `boolean`, `integer`, `decimal`, `string`, `enum`.
-
-Constraints: `minimum`, `maximum`, `minLength`, `maxLength`. Each one is a number.
-
-A field name starts with a letter or `_` and then uses letters, digits, or `_`.
-
-## Rules, steps, and edge cases
-
-A rule has `id`, `when`, `then`, and an optional `else`. `then` and `else` are arrays of actions. `when` is an expression.
-
-A step has `id` and `ruleIds`. Every rule id in the step must be a rule in the same file.
-
-An edge case has `id`, `input`, and `expected`. The keys inside `input` must be declared inputs. The keys inside `expected` must be declared outputs.
-
-## Expressions
-
-An expression is one of:
-
-- `{ "ref": "input.name" }` or `{ "ref": "output.name" }`
-- `{ "literal": <boolean, number, string, or null> }`
-- `{ "op": "<operator>", "args": [ ... ] }`
-
-| Operator | Arguments |
-| --- | --- |
-| `all`, `any` | One or more expressions. |
-| `not`, `is_present` | One expression. |
-| `eq`, `neq`, `lt`, `lte`, `gt`, `gte`, `in` | Two expressions. |
-| `add`, `subtract`, `multiply`, `divide` | Two expressions. |
-
-## Actions
-
-| Action | Fields |
-| --- | --- |
-| `set` | `target` is an output reference. `value` is an expression. |
-| `emit` | `target` is an output reference. |
-| `reject` | Optional `message` string. |
-
-## Example: ticket route
-
-```json
-{
-  "schemaVersion": "brik64.logic-description/v1",
-  "name": "Ticket route",
-  "purpose": "Choose a desk from a ticket status.",
-  "inputs": [
-    {
-      "name": "status",
-      "type": "enum",
-      "required": true,
-      "values": ["open", "closed"]
-    }
-  ],
-  "outputs": [
-    { "name": "desk", "type": "string" }
-  ],
-  "rules": [
-    {
-      "id": "closed-desk",
-      "when": {
-        "op": "eq",
-        "args": [{ "ref": "input.status" }, { "literal": "closed" }]
-      },
-      "then": [
-        { "op": "set", "target": "output.desk", "value": { "literal": "archive" } }
-      ],
-      "else": [
-        { "op": "set", "target": "output.desk", "value": { "literal": "floor" } }
-      ]
-    }
-  ],
-  "steps": [
-    { "id": "route", "ruleIds": ["closed-desk"] }
-  ],
-  "edgeCases": [
-    {
-      "id": "closed",
-      "input": { "status": "closed" },
-      "expected": { "desk": "archive" }
-    }
-  ]
-}
+```text
+brik64 <command> [args] [flags]
 ```
 
-## Example: payment retry
+| Command | What it does |
+| --- | --- |
+| `check <file.pcd>` | Check a PCD file on the hosted engine |
+| `init` | Create the local `.brik` project layout |
+| `audit [path]` | Check every `.pcd` file on the hosted engine |
+| `blueprint [path]` | Write a local blueprint of the repository |
+| `logic <subcommand>` | Browse, search, import, and verify brik64-logic records |
+| `mcp` | Start the read-only stdio MCP server |
+| `telemetry <subcommand>` | Show or change anonymous telemetry |
+| `update` | Check for a newer CLI release (`self-update` is an alias) |
+| `version` | Show the CLI version and hosted engine |
+| `help [command]` | Show help for a command |
 
-```json
-{
-  "schemaVersion": "brik64.logic-description/v1",
-  "name": "Payment retry",
-  "purpose": "Decide whether a payment attempt may be retried.",
-  "inputs": [
-    {
-      "name": "attempts",
-      "type": "integer",
-      "required": true,
-      "constraints": { "minimum": 0 }
-    },
-    {
-      "name": "account_open",
-      "type": "boolean",
-      "required": true
-    }
-  ],
-  "outputs": [
-    { "name": "retry_allowed", "type": "boolean" }
-  ],
-  "rules": [
-    {
-      "id": "open-account-within-limit",
-      "when": {
-        "op": "all",
-        "args": [
-          { "op": "eq", "args": [{ "ref": "input.account_open" }, { "literal": true }] },
-          { "op": "lt", "args": [{ "ref": "input.attempts" }, { "literal": 3 }] }
-        ]
-      },
-      "then": [
-        { "op": "set", "target": "output.retry_allowed", "value": { "literal": true } }
-      ],
-      "else": [
-        { "op": "set", "target": "output.retry_allowed", "value": { "literal": false } }
-      ]
-    }
-  ],
-  "steps": [
-    { "id": "evaluate-eligibility", "ruleIds": ["open-account-within-limit"] }
-  ],
-  "edgeCases": [
-    {
-      "id": "closed-account",
-      "input": { "account_open": false, "attempts": 0 },
-      "expected": { "retry_allowed": false }
-    },
-    {
-      "id": "limit-reached",
-      "input": { "account_open": true, "attempts": 3 },
-      "expected": { "retry_allowed": false }
-    }
-  ]
-}
+The hosted engine is [https://check.brik64.tech](https://check.brik64.tech). There is no local engine. Source code is never uploaded. Only `.pcd` files are sent.
+
+`check` and `audit` are checked against rules R1-R9 (v0.1). This is not a claim of correctness. The client does not evaluate rules and does not generate code.
+
+Run `brik64 help <command>` or `brik64 <command> --help` for the same text the binary prints.
+
+## Global flags
+
+- `--json`. Machine-readable JSON output. Disables the banner and color.
+- `--quiet`, `-q`. Suppress the banner and non-essential notices.
+- `--no-banner`. Suppress the TTY ASCII banner.
+- `--no-color`. Disable ANSI color output. Also honors `NO_COLOR`.
+- `--no-update-check`. Disable passive or active update checks.
+- `--version`, `-v`. Show the CLI version and exit 0.
+- `--help`, `-h`. Show help and exit 0.
+
+```sh
+export BRIK64_CHECK_KEY=...
+brik64 init
+brik64 blueprint . --mermaid
+brik64 audit . --json
+brik64 check order_gate.pcd --json
+brik64 version
+brik64 help check
 ```
 
-Save either object as a `.json` file and run `brik64 validate` on that path.
+## check
 
-More end-to-end files are in [examples](examples/ticket-route.md).
+```text
+check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]
+```
 
-## Compile, export, and receipts
+Checks a PCD file on the hosted engine. The default origin is `https://check.brik64.tech`.
 
-<!-- TEMP -->
+Set `BRIK64_CHECK_KEY` before a non-loopback origin. The key is sent as a Bearer token and is never printed. You can also set `key_env` or `invite_key` in `.brik/check-client.json`.
 
-This page lists the commands in this showcase. A compile command, an export command, and a hash-receipt file are not in the list. Hosted documentation names TypeScript, Rust, and Python as output targets. Paid plans add hash-signed evidence receipts, a verifiable hash for each compiled artifact. The receipt file layout is not in this repository. Do not treat a compile command as present until `brik64 --help` on the installed binary lists it.
+Override the origin with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset.
+
+Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key.
+
+Exit codes: 0 PASS, 1 REJECT, 2 usage/key/input, 3 INCONCLUSIVE, 4 internal, 5 transport.
+
+```sh
+export BRIK64_CHECK_KEY=...
+brik64 check order_gate.pcd --json
+```
+
+## init
+
+```text
+init [--profile startup|enterprise] [--structure modular|flat] [--force] [--json]
+```
+
+Creates a local project layout for the hosted engine. Does not call the network.
+
+Writes `.brik/config.json`, `.brik/pcd/README.md`, and `.brik/.gitignore`. Leaves an existing `.brik/check-client.json` in place.
+
+Refuses to replace an existing `.brik/config.json` unless `--force` is set (exit 1).
+
+The default profile is `startup`. The default structure is `modular`.
+
+```sh
+brik64 init
+brik64 init --profile enterprise --structure flat --force
+export BRIK64_CHECK_KEY=...
+brik64 blueprint . --mermaid
+brik64 audit . --json
+```
+
+## audit
+
+```text
+audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-on reject|inconclusive]
+```
+
+Checks every `.pcd` file through the hosted engine. The default origin is `https://check.brik64.tech`.
+
+Set `BRIK64_CHECK_KEY` before a non-loopback origin. The key is sent as a Bearer token and is never printed.
+
+Override the origin with `--endpoint` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset.
+
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree. HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`.
+
+Writes `<out>/blueprint/`, `<out>/audit-report.json`, and `<out>/BRIK64_AUDIT_REPORT.md`. The default `--out` directory is `.brik/audit`.
+
+Exit codes: 0 PASS (or nothing to check), 1 REJECT, 2 usage/key/input, 3 INCONCLUSIVE, 5 transport.
+
+`--fail-on reject` exits 0 when the only verdicts are INCONCLUSIVE. `--fail-on inconclusive` keeps exit 3 for those verdicts. The default failure policy exits 1 on REJECT and 3 on INCONCLUSIVE.
+
+```sh
+export BRIK64_CHECK_KEY=...
+brik64 init
+brik64 blueprint . --mermaid
+brik64 audit . --json
+```
+
+## blueprint
+
+```text
+blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]
+```
+
+Walks a repository on disk and writes a local blueprint. Does not call the network, does not read `BRIK64_CHECK_KEY`, and does not upload source.
+
+The default path is `.`. The default output directory is `brik64-blueprint`.
+
+Writes `BRIK64_BLUEPRINT_PLAN.md`, `blueprint-report.json`, `operation-coverage.json`, and `pcd-inventory.csv`. `--mermaid` also writes `architecture-map.mmd`.
+
+`mode` is `pcd_ready` when at least one `.pcd` file is found. Otherwise `mode` is `inspection_draft`.
+
+```sh
+brik64 blueprint . --mermaid
+brik64 blueprint . --out brik64-blueprint --json
+```
+
+## logic
+
+```text
+brik64 logic <subcommand> [args] [flags]
+```
+
+Records come from [brik64-logic](https://github.com/brik64/brik64-logic#readme). The pinned ref defaults to `bc57c0e`.
+
+| Subcommand | What it does |
+| --- | --- |
+| `list [node-id]` | Browse taxonomy domains, areas, or subareas with counts |
+| `show <logic-id>` | Show metadata, inputs, outputs, and the validation record |
+| `search <query>` | Search by id, title, description, and tags |
+| `import <logic-id>` | Download and SHA-256 verify a `.pcd` file to disk |
+| `pull <logic-id>` | Alias of `import` (same behavior and flags) |
+| `cache status`, `cache path`, `cache clear` | Inspect or clear the local logic library cache |
+| `verify <file.pcd>` or `verify <logic-id>` | Verify a local or cached `.pcd` against the logic library SHA-256 |
+| `update` | Refresh cached logic-library metadata for the pinned ref |
+
+Common flags:
+
+- `--ref <tag|sha>`. Pinned brik64-logic ref. Default: `bc57c0e`.
+- `--offline`. Use the local cache only. Fail if it is missing.
+- `--source <dir>`. Read from a local brik64-logic directory. No network.
+- `--json`. Emit machine-readable JSON on stdout.
+- `--help`, `-h`. Show help and exit 0.
+
+Search flags:
+
+- `--area <node-id>`. Filter by taxonomy node prefix.
+- `--domain <domain>`. Filter by top-level domain.
+- `--status <status>`. Filter by `VALIDATED`, `DRAFT`, or `PLANNED`.
+- `--limit <n>`. Maximum number of results.
+
+Import and pull flags:
+
+- `--dest <dir>`. Destination directory for the verified `.pcd` file. Default: `.`.
+- `--check`. Run the hosted check on the imported `.pcd` file.
+- `--dry-run`. Verify and show the destination without writing files.
+- `--force`, `--yes`. Overwrite an existing differing destination file.
+
+Cache, verify, and update flags:
+
+- `--all`. Apply `cache path` or `cache clear` across all cached refs.
+- `--dry-run`. Show `cache clear` or `update` without modifying the cache.
+- `--id <logic-id>`. Explicit logic-id when verifying a local `.pcd` file.
+
+Exit codes: 0 success, 1 not found / planned / digest mismatch, 2 usage error, 3 offline / auth / fetch error, 4 internal.
+
+```sh
+brik64 logic list
+brik64 logic search mass --area science/laboratory --json
+brik64 logic pull science/laboratory/tare_net --dest ./logics
+brik64 logic verify ./logics/tare_net.pcd --id science/laboratory/tare_net
+brik64 logic cache status
+brik64 logic cache clear --dry-run
+brik64 logic update --dry-run
+```
+
+## mcp
+
+```text
+brik64 mcp [--ref <tag|sha>] [--offline] [--source <dir>]
+brik64-logic-mcp [--ref <tag|sha>] [--offline] [--source <dir>]
+```
+
+Starts a read-only JSON-RPC 2.0 MCP server over newline-delimited stdio.
+
+Tools: `search_logics`, `list_area`, `get_logic`, `import_logic` (never writes to disk).
+
+- `--ref <tag|sha>`. Pinned brik64-logic ref. Default: `bc57c0e`. Environment: `BRIK64_LOGIC_REF`.
+- `--offline`. Serve strictly from the local cache. Fail if it is missing.
+- `--source <dir>`. Read from a local brik64-logic directory. Environment: `BRIK64_LOGIC_SOURCE`.
+- `--help`, `-h`. Show this help and exit 0.
+
+```sh
+brik64 mcp --offline
+brik64 mcp --source ./brik64-logic
+```
+
+Client notes for Cursor, Claude Desktop, VS Code, and Grok Bot are in [mcp/README.md](../mcp/README.md).
+
+## telemetry
+
+```text
+brik64 telemetry <subcommand> [flags]
+```
+
+Default policy: opt-out, with a first-run TTY notice (stub transport in v0.1; no endpoint configured). In CI or non-TTY runs, nothing is sent unless the first-run notice was already shown on a TTY.
+
+| Subcommand | What it does |
+| --- | --- |
+| `status` | Show whether anonymous telemetry is enabled, the notice state, and why |
+| `off` | Disable telemetry and persist the choice locally |
+| `on` | Enable anonymous telemetry (stub transport in v0.1) |
+| `explain` | Explain what is collected, what is never collected, and the opt-out controls |
+
+Flags: `--json`, `--help`, `-h`.
+
+Environment overrides. Any one disables telemetry immediately:
+
+- `DO_NOT_TRACK=1`
+- `BRIK64_TELEMETRY=0`
+
+Optional remote endpoint, unset by default. It stays a stub with no outbound traffic until set:
+
+```sh
+BRIK64_TELEMETRY_ENDPOINT=<https-url>
+```
+
+Exit codes: 0 success, 2 usage error, 4 internal error.
+
+```sh
+brik64 telemetry status
+brik64 telemetry status --json
+brik64 telemetry off
+brik64 telemetry explain
+```
+
+## update
+
+```text
+brik64 update [--check] [--dry-run] [--no-update-check] [--json]
+brik64 self-update [--check] [--dry-run] [--no-update-check] [--json]
+```
+
+Checks for newer `@brik64/cli` releases and verifies SHA-256 integrity before applying. `self-update` is an alias of `update`.
+
+- `--check`. Check release metadata only. Do not modify the installation.
+- `--dry-run`. Verify release metadata and SHA-256 integrity without writing files.
+- `--no-update-check`. Skip the remote version check and exit 0.
+- `--json`. Emit machine-readable JSON on stdout.
+- `--help`, `-h`. Show this help and exit 0.
+
+Disable switches: `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `.brik/config.json`.
+
+Exit codes: 0 up to date / checked / dry-run ok, 1 integrity failure, 2 usage error, 3 network/auth error, 4 internal.
+
+```sh
+brik64 update --check
+brik64 self-update --dry-run --json
+BRIK64_NO_UPDATE=1 brik64 update --json
+```
+
+## version
+
+```text
+brik64 version [--json]
+brik64 --version
+```
+
+Prints the installed `@brik64/cli` version, the resolved hosted engine origin, and whether a check key is configured. Omits decorative output when stdout is not a TTY.
+
+```sh
+brik64 version
+brik64 --version
+brik64 version --json
+```
+
+## help
+
+```text
+help [command]
+```
+
+Shows help for a command. `brik64 help <command>` and `brik64 <command> --help` print the same text.
