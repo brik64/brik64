@@ -4,17 +4,27 @@ The hosted engine is [https://check.brik64.tech](https://check.brik64.tech). The
 
 ## Check key
 
-Set `BRIK64_CHECK_KEY` before `check` or `audit` against a non-loopback origin. The CLI sends the key as a Bearer token and never prints it.
+Official v0.1.3 builds embed key id `public-preview-v013`. `check` and `audit` work on `https://check.brik64.tech` with no setup. That key is sent only to that origin and is never printed.
+
+`BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority.
 
 ```sh
 export BRIK64_CHECK_KEY=<key>
 ```
 
-Request a key at [contact@brik64.tech](mailto:contact@brik64.tech).
+Request your own key at [contact@brik64.tech](mailto:contact@brik64.tech). Page: [https://brik64.tech/contact](https://brik64.tech/contact).
 
-You can also set `key_env` or `invite_key` in `.brik/check-client.json`.
+`brik64 --version` prints `brik64 0.1.3 (engine: hosted https://check.brik64.tech) key: set`, or `key: missing`, or `key:` plus the built-in v0.1.3 label. That label is the middle word of key id `public-preview-v013`, then `(v0.1.3)`. `brik64 version --json` reports `engine.key_configured` and `engine.key_source` (`env`, `config`, `none`, or that same word). When the built-in key is active, `engine.preview_key` is `public-preview-v013`.
 
-A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree. HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`.
+Stop and ask for a key only when `engine.key_source` is `none` (a source build without that built-in key, or a custom origin).
+
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree.
+
+`BRIK64_CHECK_KEY is not set.`
+
+`Export BRIK64_CHECK_KEY=<your key> (request one at contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.3 builds include a public-preview key for https://check.brik64.tech. This build has none.`
+
+HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected, the CLI prints: "The built-in v0.1.3 public-preview key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
 
 Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key.
 

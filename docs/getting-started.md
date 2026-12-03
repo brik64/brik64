@@ -24,11 +24,17 @@ brik64 version --json
 
 ## Key
 
+Official v0.1.3 builds embed key id `public-preview-v013`. `check` and `audit` work on [https://check.brik64.tech](https://check.brik64.tech) with no setup. That key is sent only to that origin and is never printed.
+
+`BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. Request your own key at [contact@brik64.tech](mailto:contact@brik64.tech). Page: [https://brik64.tech/contact](https://brik64.tech/contact).
+
 ```sh
-export BRIK64_CHECK_KEY=<key>
+brik64 version --json
 ```
 
-Request a key at [contact@brik64.tech](mailto:contact@brik64.tech). The key is sent as a Bearer token and is never printed.
+`brik64 --version` prints `key: set`, `key: missing`, or `key:` plus the built-in v0.1.3 label (the middle word of `public-preview-v013`, then `(v0.1.3)`). JSON reports `engine.key_configured` and `engine.key_source` (`env`, `config`, `none`, or that same word). When the built-in key is active, `engine.preview_key` is `public-preview-v013`.
+
+Stop and ask for a key only when `engine.key_source` is `none`. A rejected built-in key exits 2 with `CHK_KEY_INVALID` and tells you to run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli). Exact text: [Configuration](configuration.md).
 
 ## Audit a repository
 
@@ -45,7 +51,7 @@ brik64 audit . --json
 
 Source code is never uploaded. Only `.pcd` files are sent.
 
-`init` and `blueprint` do not call the network. `audit` and `check` use the hosted engine. Results are checked against rules R1-R9 (v0.1). This is not a claim of correctness.
+`init` and `blueprint` do not call the network and do not read a check key. `audit` and `check` use the hosted engine. Results are checked against rules R1-R9 (v0.1). This is not a claim of correctness.
 
 ## Next
 

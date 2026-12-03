@@ -11,6 +11,8 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | Name | Current URL | Status | Owner |
 | --- | --- | --- | --- |
 | Website | [https://brik64.tech](https://brik64.tech) | REAL | BRIK64 |
+| Contact | [https://brik64.tech/contact](https://brik64.tech/contact) | REAL | BRIK64 |
+| CLI page | [https://brik64.tech/cli](https://brik64.tech/cli) | REAL | BRIK64 |
 | Agent audit guide | [https://brik64.tech/agents/audit.md](https://brik64.tech/agents/audit.md) | REAL | BRIK64 |
 | GitHub organization | [https://github.com/brik64](https://github.com/brik64) | REAL | BRIK64 |
 | This repository (public CLI docs) | [https://github.com/brik64/brik64#readme](https://github.com/brik64/brik64#readme) | REAL | BRIK64 |

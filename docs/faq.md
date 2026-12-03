@@ -28,17 +28,15 @@ Verify with `brik64 version --json`.
 
 [https://check.brik64.tech](https://check.brik64.tech) is the default hosted engine. There is no local engine.
 
-```sh
-export BRIK64_CHECK_KEY=<key>
-```
+Official v0.1.3 builds embed key id `public-preview-v013`. `check` and `audit` work on that origin with no setup. That key is sent only there and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. Request your own key at [contact@brik64.tech](mailto:contact@brik64.tech). Page: [https://brik64.tech/contact](https://brik64.tech/contact).
 
-Request a key at [contact@brik64.tech](mailto:contact@brik64.tech). The key is sent as a Bearer token and is never printed. See [Configuration](configuration.md).
+`brik64 --version` prints `key: set`, `key: missing`, or `key:` plus the built-in v0.1.3 label (the middle word of `public-preview-v013`, then `(v0.1.3)`). Stop and ask for a key only when `engine.key_source` is `none`. See [Configuration](configuration.md).
 
 ## Does a run upload source code?
 
 No. Source code is never uploaded. Only `.pcd` files are sent.
 
-`blueprint` writes a local blueprint, does not call the network, and does not read `BRIK64_CHECK_KEY`. `check` sends one `.pcd` file. `audit` sends every `.pcd` file under the path.
+`blueprint` writes a local blueprint, does not call the network, and does not read a check key. `init` is the same. `check` sends one `.pcd` file. `audit` sends every `.pcd` file under the path.
 
 ## What does a check result mean?
 
