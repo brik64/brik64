@@ -18,7 +18,7 @@ This showcase release documents the command line tool. The command source is not
 
 ## Install
 
-A Node.js build needs Node.js 22 or newer. The binary URLs are `TEMPORARY`.
+A Node.js build needs Node.js 24 or newer. The binary URLs are `TEMPORARY`.
 
 | OS | Arch | Command |
 | --- | --- | --- |

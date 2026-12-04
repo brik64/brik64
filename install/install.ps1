@@ -22,8 +22,8 @@ $Tag = "v$Version"
 $Archive = "brik64-cli-$Tag-windows-x64.zip"
 $Prefix = Join-Path $env:LOCALAPPDATA 'brik64'
 
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js 20 or newer is required.' }
-if ([int](node -p 'process.versions.node.split(".")[0]') -lt 20) { throw 'Node.js 20 or newer is required.' }
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js 24 or newer is required.' }
+if ([int](node -p 'process.versions.node.split(".")[0]') -lt 24) { throw 'Node.js 24 or newer is required.' }
 
 $Tmp = Join-Path ([IO.Path]::GetTempPath()) ("brik64-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $Tmp | Out-Null

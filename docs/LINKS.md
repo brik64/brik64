@@ -70,7 +70,7 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | Badge version 0.1.2 | [https://img.shields.io/badge/version-0.1.2-1D4ED8](https://img.shields.io/badge/version-0.1.2-1D4ED8) | REAL | BRIK64 |
 | Badge license | [https://img.shields.io/badge/license-commercial-1D4ED8](https://img.shields.io/badge/license-commercial-1D4ED8) | REAL | BRIK64 |
 | Badge platforms | [https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-1D4ED8](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-1D4ED8) | REAL | BRIK64 |
-| Badge Node.js | [https://img.shields.io/badge/node-%3E%3D22-1D4ED8](https://img.shields.io/badge/node-%3E%3D22-1D4ED8) | REAL | BRIK64 |
+| Badge Node.js | [https://img.shields.io/badge/node-%3E%3D24-1D4ED8](https://img.shields.io/badge/node-%3E%3D24-1D4ED8) | REAL | BRIK64 |
 | Badge docs | [https://img.shields.io/badge/docs-brik64.tech-1D4ED8](https://img.shields.io/badge/docs-brik64.tech-1D4ED8) | REAL | BRIK64 |
 | Badge docs (docs.brik64.tech) | [https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8) | REAL | BRIK64 |
 | Badge website | [https://img.shields.io/badge/website-brik64.tech-1D4ED8](https://img.shields.io/badge/website-brik64.tech-1D4ED8) | REAL | BRIK64 |

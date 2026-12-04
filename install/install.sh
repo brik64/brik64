@@ -30,9 +30,9 @@ TAG="v${VERSION}"
 
 fail() { echo "brik64 install: $*" >&2; exit 1; }
 
-command -v node >/dev/null 2>&1 || fail "Node.js 20 or newer is required."
+command -v node >/dev/null 2>&1 || fail "Node.js 24 or newer is required."
 node_major="$(node -p 'process.versions.node.split(".")[0]')"
-[ "${node_major}" -ge 20 ] || fail "Node.js 20 or newer is required (found $(node -v))."
+[ "${node_major}" -ge 24 ] || fail "Node.js 24 or newer is required (found $(node -v))."
 
 case "$(uname -s)-$(uname -m)" in
   Linux-x86_64) target="linux-x64" ;;
