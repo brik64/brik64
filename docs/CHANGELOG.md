@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.5
+
+- Expanded checked integer arithmetic in supported closed PCD cases: addition, subtraction, multiplication, division, and remainder.
+- Added optional fidelity evidence with an independently approved digest for validation suites.
+- Updated the installers, validation prerequisites, and public release links.
+- Minor fixes and consistency improvements.
+
+[Signed release and checksums](https://github.com/brik64/brik64/releases/tag/v0.1.5)
+
 ## 0.1.2 — 2026-12-03
 
 - Add `brik64 init`, `brik64 audit`, `brik64 blueprint`.

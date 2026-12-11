@@ -2,14 +2,14 @@
 # Downloads the release archive from GitHub Releases, verifies SHA-256 against
 # SHA256SUMS.txt, and installs it under $env:LOCALAPPDATA\brik64 with a brik64.cmd launcher.
 #
-# Env: BRIK64_VERSION (default 0.1.4), BRIK64_BASE_URL (default GitHub Releases download base)
+# Env: BRIK64_VERSION (default 0.1.5), BRIK64_BASE_URL (default GitHub Releases download base)
 $ErrorActionPreference = 'Stop'
 
-$Version = if ($env:BRIK64_VERSION) { $env:BRIK64_VERSION } else { '0.1.4' }
-if ($env:BRIK64_VERSION -and ($env:BRIK64_VERSION -ne '0.1.4')) {
-  $WarningText = "brik64 install: WARNING: BRIK64_VERSION=$($env:BRIK64_VERSION) overrides the default 0.1.4. Run 'unset BRIK64_VERSION' to install the latest release."
+$Version = if ($env:BRIK64_VERSION) { $env:BRIK64_VERSION } else { '0.1.5' }
+if ($env:BRIK64_VERSION -and ($env:BRIK64_VERSION -ne '0.1.5')) {
+  $WarningText = "brik64 install: WARNING: BRIK64_VERSION=$($env:BRIK64_VERSION) overrides the default 0.1.5. Run 'Remove-Item Env:BRIK64_VERSION' to install the latest release."
   try {
-    if ([version]$env:BRIK64_VERSION -lt [version]'0.1.4') {
+    if ([version]$env:BRIK64_VERSION -lt [version]'0.1.5') {
       $WarningText += ' (older than the latest release)'
     }
   } catch {

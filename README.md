@@ -6,12 +6,12 @@
 
 Software Logic Evidence Infrastructure.
 
-[![version](https://img.shields.io/badge/version-0.1.2-1D4ED8)](https://github.com/brik64/brik64/releases/tag/v0.1.2)
+[![version](https://img.shields.io/badge/version-0.1.5-1D4ED8)](https://github.com/brik64/brik64/releases/tag/v0.1.2)
 [![license](https://img.shields.io/badge/license-commercial-1D4ED8)](LICENSE)
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
 [![CI](https://github.com/brik64/brik64/actions/workflows/ci.yml/badge.svg)](https://github.com/brik64/brik64/actions/workflows/ci.yml)
 
-Public documentation for the BRIK64 CLI. Release [v0.1.2](https://github.com/brik64/brik64/releases/tag/v0.1.2). The CLI implementation source is not stored here.
+Public documentation for the BRIK64 CLI. Release [v0.1.5](https://github.com/brik64/brik64/releases/tag/v0.1.5). The CLI implementation source is not stored here.
 
 BRIK64 is an evidence layer for repositories, AI-written code, and software changes. It turns selected requirements and code into structured logic blueprints so a team can inspect critical rules, and see what evidence is missing, before release.
 
@@ -59,42 +59,23 @@ Verify:
 brik64 version --json
 ```
 
-## Key
+## Hosted validation
 
-Official v0.1.3 builds embed key id `public-v013`. `check` and `audit` work on [https://check.brik64.tech](https://check.brik64.tech) with no setup. That key is sent only to that origin and is never printed. There is no local engine.
+Official v0.1.5 packages include a built-in pilot key for [check.brik64.tech](https://check.brik64.tech). No separate setup is required to try the hosted pilot. A personal `BRIK64_CHECK_KEY` or project key setting overrides it. Never share key values. The previous v0.1.4 CLI continues to work.
 
-`BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. Request your own key at [brik64.tech/contact?intent=access](https://brik64.tech/contact?intent=access) or [contact@brik64.tech](mailto:contact@brik64.tech). Page: [https://brik64.tech/contact](https://brik64.tech/contact).
+For a project audit, use the [BRIK64 skill](https://github.com/brik64/skills/tree/main/skills/brik64) and ask your agent: **Audit my project with brik64.tech**. The validate-first workflow checks bounded PCD cases against an independent expected result and writes `BLUEPRINT.md` and `blueprint.json` in suite mode. It does not modify or upload the original source or export code.
 
-```sh
-brik64 --version
-```
-
-`brik64 --version` prints `brik64 0.1.3 (engine: hosted https://check.brik64.tech) key: set`, or `key: missing`, or `key:` plus the built-in v0.1.3 label. That label is the middle word of key id `public-v013`, then `(v0.1.3)`. `brik64 version --json` reports `engine.key_configured` and `engine.key_source` (`env`, `config`, `none`, or that same word). When the built-in key is active, `engine.builtin_key` is `public-v013`.
-
-Stop and ask for a key only when `engine.key_source` is `none`.
-
-After v0.1.4 launches, a rejected built-in key exits 2 with `CHK_KEY_INVALID`: "The built-in v0.1.3 built-in key was rejected. It has probably been revoked." Run `brik64 update`, see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
-
-## Audit a repository
+For a single prepared case:
 
 ```sh
-brik64 init
-brik64 blueprint . --mermaid
+brik64 validate case.pcd --expect 1 --json
 ```
 
-Write `.pcd` files in `.brik/pcd/`.
-
-```sh
-brik64 audit . --json
-```
-
-Source code is never uploaded. Only `.pcd` files are sent.
-
-`init` and `blueprint` stay on disk and do not read a check key. `check` and `audit` use the hosted engine. A result is checked against rules R1-R9 (v0.1). This is not a claim of correctness.
+A matching result is PASS (0), a mismatch is REJECT (1), and missing or insufficient evidence is INCONCLUSIVE (3). `init` and `blueprint` are local inventory; `check` and `audit` are structural diagnostics, not substitutes for validation.
 
 ## Commands
 
-`check`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, `help`.
+`check`, `validate`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, `help`.
 
 Flags and exit codes: [command reference](docs/cli-reference.md). Setup: [getting started](docs/getting-started.md).
 
