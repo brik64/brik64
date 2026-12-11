@@ -27,6 +27,10 @@ BASE_URL="${BRIK64_BASE_URL:-https://github.com/brik64/brik64/releases/download}
 PREFIX="${BRIK64_PREFIX:-$HOME/.brik64}"
 BIN_DIR="${BRIK64_BIN_DIR:-$HOME/.local/bin}"
 TAG="v${VERSION}"
+RELEASE_TAG="$TAG"
+if [ -z "${BRIK64_VERSION:-}" ]; then
+  RELEASE_TAG="$TAG+blueprint.1"
+fi
 
 fail() { echo "brik64 install: $*" >&2; exit 1; }
 
@@ -47,8 +51,8 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
 
 echo "Downloading ${archive} (${TAG})"
-curl -fsSL "${BASE_URL}/${TAG}/${archive}" -o "${tmp}/${archive}"
-curl -fsSL "${BASE_URL}/${TAG}/SHA256SUMS.txt" -o "${tmp}/SHA256SUMS.txt"
+curl -fsSL "${BASE_URL}/${RELEASE_TAG}/${archive}" -o "${tmp}/${archive}"
+curl -fsSL "${BASE_URL}/${RELEASE_TAG}/SHA256SUMS.txt" -o "${tmp}/SHA256SUMS.txt"
 
 expected="$(awk -v f="${archive}" '$2 == f || $2 == "*" f { print $1 }' "${tmp}/SHA256SUMS.txt")"
 [ -n "${expected}" ] || fail "${archive} is not listed in SHA256SUMS.txt."
@@ -61,10 +65,10 @@ fi
 echo "SHA-256 verified: ${actual}"
 
 mkdir -p "${PREFIX}" "${BIN_DIR}"
-rm -rf "${PREFIX}/${TAG}"
-mkdir -p "${PREFIX}/${TAG}"
-tar -xzf "${tmp}/${archive}" -C "${PREFIX}/${TAG}" --strip-components=1
-ln -sfn "${PREFIX}/${TAG}" "${PREFIX}/current"
+rm -rf "${PREFIX}/${RELEASE_TAG}"
+mkdir -p "${PREFIX}/${RELEASE_TAG}"
+tar -xzf "${tmp}/${archive}" -C "${PREFIX}/${RELEASE_TAG}" --strip-components=1
+ln -sfn "${PREFIX}/${RELEASE_TAG}" "${PREFIX}/current"
 
 cat > "${BIN_DIR}/brik64" <<LAUNCHER
 #!/usr/bin/env sh
@@ -72,7 +76,7 @@ exec node "${PREFIX}/current/bin/brik64.cjs" "\$@"
 LAUNCHER
 chmod +x "${BIN_DIR}/brik64"
 
-echo "Installed brik64 ${VERSION} to ${PREFIX}/${TAG}"
+echo "Installed brik64 ${VERSION} to ${PREFIX}/${RELEASE_TAG}"
 case ":${PATH}:" in
   *":${BIN_DIR}:"*) ;;
   *) echo "Add ${BIN_DIR} to your PATH to run \`brik64\`." ;;

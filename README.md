@@ -4,14 +4,16 @@
 
 # BRIK64
 
+Current CLI build: **v0.1.5 · Blueprint revision 1**. The [original v0.1.5 archives](https://github.com/brik64/brik64/releases/tag/v0.1.5) remain available.
+
 Software Logic Evidence Infrastructure.
 
-[![version](https://img.shields.io/badge/version-0.1.5-1D4ED8)](https://github.com/brik64/brik64/releases/tag/v0.1.2)
+[![version](https://img.shields.io/badge/version-0.1.5-1D4ED8)](https://github.com/brik64/brik64/releases/tag/v0.1.5+blueprint.1)
 [![license](https://img.shields.io/badge/license-commercial-1D4ED8)](LICENSE)
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
 [![CI](https://github.com/brik64/brik64/actions/workflows/ci.yml/badge.svg)](https://github.com/brik64/brik64/actions/workflows/ci.yml)
 
-Public documentation for the BRIK64 CLI. Release [v0.1.5](https://github.com/brik64/brik64/releases/tag/v0.1.5). The CLI implementation source is not stored here.
+Public documentation for the BRIK64 CLI. Release [v0.1.5](https://github.com/brik64/brik64/releases/tag/v0.1.5+blueprint.1). The CLI implementation source is not stored here.
 
 BRIK64 is an evidence layer for repositories, AI-written code, and software changes. It turns selected requirements and code into structured logic blueprints so a team can inspect critical rules, and see what evidence is missing, before release.
 

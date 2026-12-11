@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.5 · Blueprint revision 1
+
+- English-only Blueprint; embedded and separate Mermaid diagrams and matching JSON.
+- Named PCD fixtures, operation breakdown and case evidence.
+- Minor fixes and consistency checks. Existing hosted validation interface is unchanged.
+
 ## v0.1.5
 
 - Expanded checked integer arithmetic in supported closed PCD cases: addition, subtraction, multiplication, division, and remainder.

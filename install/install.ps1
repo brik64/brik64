@@ -19,6 +19,7 @@ if ($env:BRIK64_VERSION -and ($env:BRIK64_VERSION -ne '0.1.5')) {
 }
 $BaseUrl = if ($env:BRIK64_BASE_URL) { $env:BRIK64_BASE_URL } else { "https://github.com/brik64/brik64/releases/download" }
 $Tag = "v$Version"
+$ReleaseTag = if ($env:BRIK64_VERSION) { $Tag } else { "$Tag+blueprint.1" }
 $Archive = "brik64-cli-$Tag-windows-x64.zip"
 $Prefix = Join-Path $env:LOCALAPPDATA 'brik64'
 
@@ -28,8 +29,8 @@ if ([int](node -p 'process.versions.node.split(".")[0]') -lt 24) { throw 'Node.j
 $Tmp = Join-Path ([IO.Path]::GetTempPath()) ("brik64-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $Tmp | Out-Null
 try {
-  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$Tag/$Archive" -OutFile (Join-Path $Tmp $Archive)
-  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$Tag/SHA256SUMS.txt" -OutFile (Join-Path $Tmp 'SHA256SUMS.txt')
+  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$ReleaseTag/$Archive" -OutFile (Join-Path $Tmp $Archive)
+  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$ReleaseTag/SHA256SUMS.txt" -OutFile (Join-Path $Tmp 'SHA256SUMS.txt')
 
   $line = Get-Content (Join-Path $Tmp 'SHA256SUMS.txt') | Where-Object { $_ -match [regex]::Escape($Archive) } | Select-Object -First 1
   if (-not $line) { throw "$Archive is not listed in SHA256SUMS.txt." }
@@ -38,7 +39,7 @@ try {
   if ($expected -ne $actual) { throw "SHA-256 mismatch for $Archive. Aborting." }
   Write-Output "SHA-256 verified: $actual"
 
-  $Dest = Join-Path $Prefix $Tag
+  $Dest = Join-Path $Prefix $ReleaseTag
   if (Test-Path $Dest) { Remove-Item -Recurse -Force $Dest }
   New-Item -ItemType Directory -Path $Dest -Force | Out-Null
   Expand-Archive -Path (Join-Path $Tmp $Archive) -DestinationPath $Tmp -Force
