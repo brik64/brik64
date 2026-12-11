@@ -18,6 +18,9 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | GitHub organization | [https://github.com/brik64](https://github.com/brik64) | REAL | BRIK64 |
 | This repository (public CLI docs) | [https://github.com/brik64/brik64#readme](https://github.com/brik64/brik64#readme) | REAL | BRIK64 |
 | BRIK64 Agent Skills 0.1.2 | [https://github.com/brik64/skills#readme](https://github.com/brik64/skills#readme) | REAL | BRIK64 |
+| CLI v0.1.5 release | [https://github.com/brik64/brik64/releases/tag/v0.1.5](https://github.com/brik64/brik64/releases/tag/v0.1.5) | REAL | BRIK64 |
+| General BRIK64 CLI skill | [https://github.com/brik64/skills/tree/main/skills/brik64](https://github.com/brik64/skills/tree/main/skills/brik64) | REAL | BRIK64 |
+| CLI v0.1.5 version badge | [https://img.shields.io/badge/version-0.1.5-1D4ED8](https://img.shields.io/badge/version-0.1.5-1D4ED8) | REAL | BRIK64 |
 | CLI v0.1.2 release | [https://github.com/brik64/brik64/releases/tag/v0.1.2](https://github.com/brik64/brik64/releases/tag/v0.1.2) | REAL | BRIK64 |
 | Hosted engine | [https://check.brik64.tech](https://check.brik64.tech) | REAL | BRIK64 |
 | Install script (Linux and macOS) | [https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh) | REAL | BRIK64 |
