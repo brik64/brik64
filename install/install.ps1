@@ -41,7 +41,7 @@ try {
 
   Expand-Archive -Path (Join-Path $Tmp $Archive) -DestinationPath $Tmp -Force
   $Package = Join-Path $Tmp "brik64-cli-$Tag-windows-x64"
-  if ($Version -in @('0.1.8', '0.1.6')) {
+  if ($Version -in @('0.1.8', '0.1.7', '0.1.6')) {
     $Readme = Get-Content -Raw -LiteralPath (Join-Path $Package 'README.md')
     $VersionField = '- Package version: `{0}`' -f $Version
     $KeyField = '- Built-in key id: `public-v{0}`' -f $Version.Replace('.', '')

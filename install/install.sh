@@ -64,7 +64,7 @@ echo "SHA-256 verified: ${actual}"
 
 mkdir -p "${tmp}/package"
 tar -xzf "${tmp}/${archive}" -C "${tmp}/package" --strip-components=1
-if [ "$VERSION" = "0.1.8" ] || [ "$VERSION" = "0.1.6" ]; then
+if [ "$VERSION" = "0.1.8" ] || [ "$VERSION" = "0.1.7" ] || [ "$VERSION" = "0.1.6" ]; then
   for field in "- Package version: \`$VERSION\`" "- Built-in key id: \`public-v${VERSION//./}\`" '- Telemetry: off by default.'; do
     grep -Fq -- "$field" "${tmp}/package/README.md" || fail "Missing or inconsistent release README."
   done
