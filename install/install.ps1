@@ -19,6 +19,7 @@ if ($env:BRIK64_VERSION -and ($env:BRIK64_VERSION -ne '0.1.7')) {
 }
 $BaseUrl = if ($env:BRIK64_BASE_URL) { $env:BRIK64_BASE_URL } else { "https://github.com/brik64/brik64/releases/download" }
 $Tag = "v$Version"
+$ReleaseTag = if ($Version -eq '0.1.6') { 'v0.1.6%2Bdocs.1' } else { $Tag }
 $Archive = "brik64-cli-$Tag-windows-x64.zip"
 $Prefix = Join-Path $env:LOCALAPPDATA 'brik64'
 
@@ -28,8 +29,8 @@ if ([int](node -p 'process.versions.node.split(".")[0]') -lt 24) { throw 'Node.j
 $Tmp = Join-Path ([IO.Path]::GetTempPath()) ("brik64-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $Tmp | Out-Null
 try {
-  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$Tag/$Archive" -OutFile (Join-Path $Tmp $Archive)
-  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$Tag/SHA256SUMS.txt" -OutFile (Join-Path $Tmp 'SHA256SUMS.txt')
+  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$ReleaseTag/$Archive" -OutFile (Join-Path $Tmp $Archive)
+  Invoke-WebRequest -UseBasicParsing "$BaseUrl/$ReleaseTag/SHA256SUMS.txt" -OutFile (Join-Path $Tmp 'SHA256SUMS.txt')
 
   $line = Get-Content (Join-Path $Tmp 'SHA256SUMS.txt') | Where-Object { $_ -match [regex]::Escape($Archive) } | Select-Object -First 1
   if (-not $line) { throw "$Archive is not listed in SHA256SUMS.txt." }
@@ -40,9 +41,11 @@ try {
 
   Expand-Archive -Path (Join-Path $Tmp $Archive) -DestinationPath $Tmp -Force
   $Package = Join-Path $Tmp "brik64-cli-$Tag-windows-x64"
-  if ($Version -eq '0.1.7') {
+  if ($Version -in @('0.1.7', '0.1.6')) {
     $Readme = Get-Content -Raw -LiteralPath (Join-Path $Package 'README.md')
-    foreach ($Field in @('- Package version: `0.1.7`', '- Built-in key id: `public-v017`', '- Telemetry: off by default.')) {
+    $VersionField = '- Package version: `{0}`' -f $Version
+    $KeyField = '- Built-in key id: `public-v{0}`' -f $Version.Replace('.', '')
+    foreach ($Field in @($VersionField, $KeyField, '- Telemetry: off by default.')) {
       if (-not $Readme -or -not $Readme.Contains($Field)) { throw 'Missing or inconsistent release README.' }
     }
   }

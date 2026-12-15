@@ -27,6 +27,8 @@ BASE_URL="${BRIK64_BASE_URL:-https://github.com/brik64/brik64/releases/download}
 PREFIX="${BRIK64_PREFIX:-$HOME/.brik64}"
 BIN_DIR="${BRIK64_BIN_DIR:-$HOME/.local/bin}"
 TAG="v${VERSION}"
+release_tag="$TAG"
+if [ "$VERSION" = "0.1.6" ]; then release_tag="v0.1.6%2Bdocs.1"; fi
 
 fail() { echo "brik64 install: $*" >&2; exit 1; }
 
@@ -47,8 +49,8 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
 
 echo "Downloading ${archive} (${TAG})"
-curl -fsSL "${BASE_URL}/${TAG}/${archive}" -o "${tmp}/${archive}"
-curl -fsSL "${BASE_URL}/${TAG}/SHA256SUMS.txt" -o "${tmp}/SHA256SUMS.txt"
+curl -fsSL "${BASE_URL}/${release_tag}/${archive}" -o "${tmp}/${archive}"
+curl -fsSL "${BASE_URL}/${release_tag}/SHA256SUMS.txt" -o "${tmp}/SHA256SUMS.txt"
 
 expected="$(awk -v f="${archive}" '$2 == f || $2 == "*" f { print $1 }' "${tmp}/SHA256SUMS.txt")"
 [ -n "${expected}" ] || fail "${archive} is not listed in SHA256SUMS.txt."
@@ -62,8 +64,8 @@ echo "SHA-256 verified: ${actual}"
 
 mkdir -p "${tmp}/package"
 tar -xzf "${tmp}/${archive}" -C "${tmp}/package" --strip-components=1
-if [ "$VERSION" = "0.1.7" ]; then
-  for field in '- Package version: `0.1.7`' '- Built-in key id: `public-v017`' '- Telemetry: off by default.'; do
+if [ "$VERSION" = "0.1.7" ] || [ "$VERSION" = "0.1.6" ]; then
+  for field in "- Package version: \`$VERSION\`" "- Built-in key id: \`public-v${VERSION//./}\`" '- Telemetry: off by default.'; do
     grep -Fq -- "$field" "${tmp}/package/README.md" || fail "Missing or inconsistent release README."
   done
 fi
