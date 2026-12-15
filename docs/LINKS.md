@@ -32,6 +32,9 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | CLI commands | [https://docs.brik64.tech/cli-v01/commands](https://docs.brik64.tech/cli-v01/commands) | REAL | BRIK64 |
 | CLI logic library | [https://docs.brik64.tech/cli-v01/logic-library](https://docs.brik64.tech/cli-v01/logic-library) | REAL | BRIK64 |
 | BRIK64 logic library | [https://github.com/brik64/brik64-logic#readme](https://github.com/brik64/brik64-logic#readme) | REAL | BRIK64 |
+| meter-map | [https://github.com/brik64/meter-map#readme](https://github.com/brik64/meter-map#readme) | REAL | BRIK64 |
+| turbine-no-4 | [https://github.com/brik64/turbine-no-4#readme](https://github.com/brik64/turbine-no-4#readme) | REAL | BRIK64 |
+| earth-unmuted | [https://github.com/brik64/earth-unmuted#readme](https://github.com/brik64/earth-unmuted#readme) | REAL | BRIK64 |
 | Silent-errors research | [https://github.com/brik64/silent-errors-ai-science#readme](https://github.com/brik64/silent-errors-ai-science#readme) | REAL | BRIK64 |
 | Academia.edu author profile | [https://ub.academia.edu/CarlosPerez](https://ub.academia.edu/CarlosPerez) | REAL | BRIK64 |
 | Digital Circuitality I (Zenodo DOI) | [https://doi.org/10.5281/zenodo.17448329](https://doi.org/10.5281/zenodo.17448329) | REAL | BRIK64 |
