@@ -4,7 +4,7 @@ The hosted engine is [https://check.brik64.tech](https://check.brik64.tech). The
 
 ## Check key
 
-Official v0.1.7 builds embed key id `public-v017`. `check` and `audit` work on `https://check.brik64.tech` with no setup. That key is sent only to that origin and is never printed.
+Official v0.1.8 builds embed key id `public-v018`. `check` and `audit` work on `https://check.brik64.tech` with no setup. That key is sent only to that origin and is never printed.
 
 `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority.
 
@@ -14,7 +14,7 @@ export BRIK64_CHECK_KEY=<key>
 
 Request your own key at [brik64.tech/contact?intent=access](https://brik64.tech/contact?intent=access) or [contact@brik64.tech](mailto:contact@brik64.tech). Page: [https://brik64.tech/contact](https://brik64.tech/contact).
 
-`brik64 version --json` reports `engine.key_source`. Official builds using their bundled key report `builtin` and `engine.builtin_key` set to `public-v017`.
+`brik64 version --json` reports `engine.key_source`. Official builds using their bundled key report `builtin` and `engine.builtin_key` set to `public-v018`.
 
 Stop and ask for a key only when `engine.key_source` is `none` (a source build without that built-in key, or a custom origin).
 
@@ -22,7 +22,7 @@ A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does 
 
 `BRIK64_CHECK_KEY is not set.`
 
-`Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.7 builds include a built-in key for https://check.brik64.tech. This build has none.`
+`Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.8 builds include a built-in key for https://check.brik64.tech. This build has none.`
 
 HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected, the CLI prints: "The built-in key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
 
