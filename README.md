@@ -6,12 +6,12 @@
 
 Software Logic Evidence Infrastructure.
 
-[![version](https://img.shields.io/badge/version-0.1.5-1D4ED8)](https://github.com/brik64/brik64/releases/tag/v0.1.2)
+[![version](https://img.shields.io/github/v/release/brik64/brik64?label=version&color=1D4ED8)](https://github.com/brik64/brik64/releases/latest)
 [![license](https://img.shields.io/badge/license-commercial-1D4ED8)](LICENSE)
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
 [![CI](https://github.com/brik64/brik64/actions/workflows/ci.yml/badge.svg)](https://github.com/brik64/brik64/actions/workflows/ci.yml)
 
-Public documentation for the BRIK64 CLI. Release [v0.1.5](https://github.com/brik64/brik64/releases/tag/v0.1.5). The CLI implementation source is not stored here.
+Public documentation for the BRIK64 CLI. See the [latest signed release](https://github.com/brik64/brik64/releases/latest). The CLI implementation source is not stored here.
 
 BRIK64 is an evidence layer for repositories, AI-written code, and software changes. It turns selected requirements and code into structured logic blueprints so a team can inspect critical rules, and see what evidence is missing, before release.
 
@@ -50,7 +50,7 @@ curl -fsSL https://dl.brik64.tech/install.sh | bash
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
+irm https://dl.brik64.tech/install.ps1 | iex
 ```
 
 Verify:
@@ -61,7 +61,7 @@ brik64 version --json
 
 ## Hosted validation
 
-Official v0.1.5 packages include a built-in pilot key for [check.brik64.tech](https://check.brik64.tech). No separate setup is required to try the hosted pilot. A personal `BRIK64_CHECK_KEY` or project key setting overrides it. Never share key values. The previous v0.1.4 CLI continues to work.
+Official CLI packages include a built-in pilot key for [check.brik64.tech](https://check.brik64.tech). No separate setup is required to try the hosted pilot. A personal `BRIK64_CHECK_KEY` or project key setting overrides it. Never share key values. The v0.1.5 CLI remains supported.
 
 For a project audit, use the [BRIK64 skill](https://github.com/brik64/skills/tree/main/skills/brik64) and ask your agent: **Audit my project with brik64.tech**. The validate-first workflow checks bounded PCD cases against an independent expected result and writes `BLUEPRINT.md` and `blueprint.json` in suite mode. It does not modify or upload the original source or export code.
 
@@ -83,8 +83,8 @@ Flags and exit codes: [command reference](docs/cli-reference.md). Setup: [gettin
 
 | Piece | Role | Where |
 | --- | --- | --- |
-| CLI | Command-line client v0.1.2. | [`brik64/brik64`](https://github.com/brik64/brik64#readme) |
-| Agent skills | Skills 0.1.2 for coding agents that write and check PCD logic. | [`brik64/skills`](https://github.com/brik64/skills#readme) |
+| CLI | Command-line client. | [`brik64/brik64`](https://github.com/brik64/brik64#readme) |
+| Agent skills | Skills for coding agents that write and check PCD logic. | [`brik64/skills`](https://github.com/brik64/skills#readme) |
 | Logic library | Reusable PCD programs the CLI can search, show, and import. | [`brik64/brik64-logic`](https://github.com/brik64/brik64-logic#readme) |
 | Hosted engine | Default origin for `check` and `audit`. | [https://check.brik64.tech](https://check.brik64.tech) |
 | Documentation | CLI docs and language concepts. | [https://docs.brik64.tech](https://docs.brik64.tech) |
@@ -94,7 +94,7 @@ The website is [https://brik64.tech](https://brik64.tech). Worked examples live 
 
 ## Release
 
-[BRIK64 CLI v0.1.2](https://github.com/brik64/brik64/releases/tag/v0.1.2).
+[Latest BRIK64 CLI release and signed archives](https://github.com/brik64/brik64/releases/latest).
 
 ## Roadmap
 
@@ -102,7 +102,7 @@ The website is [https://brik64.tech](https://brik64.tech). Worked examples live 
 - **Next.** Emission and compilation with a reproducible hash, added per target language.
 - **v1.0.** Compilation across supported target languages, the platform where everything is visible, and Team and Enterprise plans.
 
-Compile and export are not commands in v0.1.2. See [blueprints](docs/blueprints.md).
+Source code emission is not part of this public CLI. See [blueprints](docs/blueprints.md).
 
 ## License
 
