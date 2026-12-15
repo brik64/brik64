@@ -82,3 +82,8 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | Badge Go | [https://img.shields.io/badge/Go-TEMPORARY-1D4ED8](https://img.shields.io/badge/Go-TEMPORARY-1D4ED8) | REAL | BRIK64 |
 | Badge Homebrew | [https://img.shields.io/badge/Homebrew-TEMPORARY-1D4ED8](https://img.shields.io/badge/Homebrew-TEMPORARY-1D4ED8) | REAL | BRIK64 |
 | Badge Scoop | [https://img.shields.io/badge/Scoop-TEMPORARY-1D4ED8](https://img.shields.io/badge/Scoop-TEMPORARY-1D4ED8) | REAL | BRIK64 |
+| Latest signed CLI release | [https://github.com/brik64/brik64/releases/latest](https://github.com/brik64/brik64/releases/latest) | REAL | BRIK64 |
+| CLI v0.1.5 release | [https://github.com/brik64/brik64/releases/tag/v0.1.5](https://github.com/brik64/brik64/releases/tag/v0.1.5) | REAL | BRIK64 |
+| Version badge from latest CLI release | [https://img.shields.io/github/v/release/brik64/brik64?label=version&color=1D4ED8](https://img.shields.io/github/v/release/brik64/brik64?label=version&color=1D4ED8) | REAL | BRIK64 |
+| Canonical Windows installer | [https://dl.brik64.tech/install.ps1](https://dl.brik64.tech/install.ps1) | REAL | BRIK64 |
+| BRIK64 core skill | [https://github.com/brik64/skills/tree/main/skills/brik64](https://github.com/brik64/skills/tree/main/skills/brik64) | REAL | BRIK64 |
