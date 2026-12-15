@@ -60,10 +60,16 @@ fi
 [ "${expected}" = "${actual}" ] || fail "SHA-256 mismatch for ${archive}. Aborting."
 echo "SHA-256 verified: ${actual}"
 
+mkdir -p "${tmp}/package"
+tar -xzf "${tmp}/${archive}" -C "${tmp}/package" --strip-components=1
+if [ "$VERSION" = "0.1.7" ]; then
+  for field in '- Package version: `0.1.7`' '- Built-in key id: `public-v017`' '- Telemetry: off by default.'; do
+    grep -Fq -- "$field" "${tmp}/package/README.md" || fail "Missing or inconsistent release README."
+  done
+fi
 mkdir -p "${PREFIX}" "${BIN_DIR}"
 rm -rf "${PREFIX}/${TAG}"
-mkdir -p "${PREFIX}/${TAG}"
-tar -xzf "${tmp}/${archive}" -C "${PREFIX}/${TAG}" --strip-components=1
+mv "${tmp}/package" "${PREFIX}/${TAG}"
 ln -sfn "${PREFIX}/${TAG}" "${PREFIX}/current"
 
 cat > "${BIN_DIR}/brik64" <<LAUNCHER
