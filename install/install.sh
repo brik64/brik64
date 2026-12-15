@@ -4,19 +4,19 @@
 # against SHA256SUMS.txt, and installs it under ~/.brik64 with a `brik64` launcher.
 #
 # Usage:  curl -fsSL https://raw.githubusercontent.com/brik64/brik64/main/install/install.sh | bash
-# Env:    BRIK64_VERSION   release version without "v" (default: 0.1.6)
+# Env:    BRIK64_VERSION   release version without "v" (default: 0.1.7)
 #         BRIK64_BASE_URL  release download base (default: https://github.com/brik64/brik64/releases/download)
 #         BRIK64_PREFIX    install dir (default: $HOME/.brik64)
 #         BRIK64_BIN_DIR   launcher dir (default: $HOME/.local/bin)
 set -euo pipefail
 
-VERSION="${BRIK64_VERSION:-0.1.6}"
+VERSION="${BRIK64_VERSION:-0.1.7}"
 # An explicit BRIK64_VERSION pins that release. sort -V is GNU; hosts whose sort
 # rejects -V keep the plain warning (macOS bash 3.2 / BSD sort).
-if [ -n "${BRIK64_VERSION:-}" ] && [ "${BRIK64_VERSION}" != "0.1.6" ]; then
-  warning="brik64 install: WARNING: BRIK64_VERSION=${BRIK64_VERSION} overrides the default 0.1.6. Run 'unset BRIK64_VERSION' to install the latest release."
+if [ -n "${BRIK64_VERSION:-}" ] && [ "${BRIK64_VERSION}" != "0.1.7" ]; then
+  warning="brik64 install: WARNING: BRIK64_VERSION=${BRIK64_VERSION} overrides the default 0.1.7. Run 'unset BRIK64_VERSION' to install the latest release."
   if printf '%s\n' 1 | sort -V >/dev/null 2>&1; then
-    oldest="$(printf '%s\n%s\n' "${BRIK64_VERSION}" "0.1.6" | sort -V | head -n1 || true)"
+    oldest="$(printf '%s\n%s\n' "${BRIK64_VERSION}" "0.1.7" | sort -V | head -n1 || true)"
     if [ "${oldest}" = "${BRIK64_VERSION}" ]; then
       warning="${warning} (older than the latest release)"
     fi
@@ -60,10 +60,16 @@ fi
 [ "${expected}" = "${actual}" ] || fail "SHA-256 mismatch for ${archive}. Aborting."
 echo "SHA-256 verified: ${actual}"
 
+mkdir -p "${tmp}/package"
+tar -xzf "${tmp}/${archive}" -C "${tmp}/package" --strip-components=1
+if [ "$VERSION" = "0.1.7" ]; then
+  for field in '- Package version: `0.1.7`' '- Built-in key id: `public-v017`' '- Telemetry: off by default.'; do
+    grep -Fq -- "$field" "${tmp}/package/README.md" || fail "Missing or inconsistent release README."
+  done
+fi
 mkdir -p "${PREFIX}" "${BIN_DIR}"
 rm -rf "${PREFIX}/${TAG}"
-mkdir -p "${PREFIX}/${TAG}"
-tar -xzf "${tmp}/${archive}" -C "${PREFIX}/${TAG}" --strip-components=1
+mv "${tmp}/package" "${PREFIX}/${TAG}"
 ln -sfn "${PREFIX}/${TAG}" "${PREFIX}/current"
 
 cat > "${BIN_DIR}/brik64" <<LAUNCHER

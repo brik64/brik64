@@ -2,14 +2,14 @@
 # Downloads the release archive from GitHub Releases, verifies SHA-256 against
 # SHA256SUMS.txt, and installs it under $env:LOCALAPPDATA\brik64 with a brik64.cmd launcher.
 #
-# Env: BRIK64_VERSION (default 0.1.6), BRIK64_BASE_URL (default GitHub Releases download base)
+# Env: BRIK64_VERSION (default 0.1.7), BRIK64_BASE_URL (default GitHub Releases download base)
 $ErrorActionPreference = 'Stop'
 
-$Version = if ($env:BRIK64_VERSION) { $env:BRIK64_VERSION } else { '0.1.6' }
-if ($env:BRIK64_VERSION -and ($env:BRIK64_VERSION -ne '0.1.6')) {
-  $WarningText = "brik64 install: WARNING: BRIK64_VERSION=$($env:BRIK64_VERSION) overrides the default 0.1.6. Run 'Remove-Item Env:BRIK64_VERSION' to install the latest release."
+$Version = if ($env:BRIK64_VERSION) { $env:BRIK64_VERSION } else { '0.1.7' }
+if ($env:BRIK64_VERSION -and ($env:BRIK64_VERSION -ne '0.1.7')) {
+  $WarningText = "brik64 install: WARNING: BRIK64_VERSION=$($env:BRIK64_VERSION) overrides the default 0.1.7. Run 'Remove-Item Env:BRIK64_VERSION' to install the latest release."
   try {
-    if ([version]$env:BRIK64_VERSION -lt [version]'0.1.6') {
+    if ([version]$env:BRIK64_VERSION -lt [version]'0.1.7') {
       $WarningText += ' (older than the latest release)'
     }
   } catch {
@@ -38,11 +38,18 @@ try {
   if ($expected -ne $actual) { throw "SHA-256 mismatch for $Archive. Aborting." }
   Write-Output "SHA-256 verified: $actual"
 
+  Expand-Archive -Path (Join-Path $Tmp $Archive) -DestinationPath $Tmp -Force
+  $Package = Join-Path $Tmp "brik64-cli-$Tag-windows-x64"
+  if ($Version -eq '0.1.7') {
+    $Readme = Get-Content -Raw -LiteralPath (Join-Path $Package 'README.md')
+    foreach ($Field in @('- Package version: `0.1.7`', '- Built-in key id: `public-v017`', '- Telemetry: off by default.')) {
+      if (-not $Readme -or -not $Readme.Contains($Field)) { throw 'Missing or inconsistent release README.' }
+    }
+  }
   $Dest = Join-Path $Prefix $Tag
   if (Test-Path $Dest) { Remove-Item -Recurse -Force $Dest }
   New-Item -ItemType Directory -Path $Dest -Force | Out-Null
-  Expand-Archive -Path (Join-Path $Tmp $Archive) -DestinationPath $Tmp -Force
-  Copy-Item -Recurse -Force (Join-Path $Tmp "brik64-cli-$Tag-windows-x64\*") $Dest
+  Copy-Item -Recurse -Force (Join-Path $Package '*') $Dest
 
   $Launcher = Join-Path $Prefix 'brik64.cmd'
   Set-Content -Path $Launcher -Value "@echo off`r`nnode `"$Dest\bin\brik64.cjs`" %*"

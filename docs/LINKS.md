@@ -4,13 +4,14 @@
 
 Status is `REAL` or `TEMPORARY`. A `TEMPORARY` URL uses the host `example.invalid` and includes `TEMPORARY` in the path.
 
-Repository root links end in `#readme`: [brik64/brik64](https://github.com/brik64/brik64#readme), [brik64/skills](https://github.com/brik64/skills#readme), [brik64/brik64-logic](https://github.com/brik64/brik64-logic#readme), and [brik64/silent-errors-ai-science](https://github.com/brik64/silent-errors-ai-science#readme). Public CLI documentation for v0.1.2 lives in this repository and on <https://docs.brik64.tech/cli>. The hosted engine is <https://check.brik64.tech>.
+Repository root links end in `#readme`: [brik64/brik64](https://github.com/brik64/brik64#readme), [brik64/skills](https://github.com/brik64/skills#readme), [brik64/brik64-logic](https://github.com/brik64/brik64-logic#readme), and [brik64/silent-errors-ai-science](https://github.com/brik64/silent-errors-ai-science#readme). Public CLI documentation lives in this repository and on <https://docs.brik64.tech/cli>. The hosted engine is <https://check.brik64.tech>.
 
 The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia.edu/CarlosPerez>. Automated runners receive 403 from those hosts.
 
 | Name | Current URL | Status | Owner |
 | --- | --- | --- | --- |
 | Website | [https://brik64.tech](https://brik64.tech) | REAL | BRIK64 |
+| Workspace | [https://workspace.brik64.tech/login](https://workspace.brik64.tech/login) | REAL | BRIK64 |
 | Contact | [https://brik64.tech/contact](https://brik64.tech/contact) | REAL | BRIK64 |
 | Contact access request | [https://brik64.tech/contact?intent=access](https://brik64.tech/contact?intent=access) | REAL | BRIK64 |
 | CLI page | [https://brik64.tech/cli](https://brik64.tech/cli) | REAL | BRIK64 |
