@@ -131,6 +131,10 @@ The default path is `.`. The default output directory is `brik64-blueprint`.
 
 Writes `BRIK64_BLUEPRINT_PLAN.md`, `blueprint-report.json`, `operation-coverage.json`, and `pcd-inventory.csv`. `--mermaid` also writes `architecture-map.mmd`.
 
+In CLI v0.1.6, the output directory also includes the technical Markdown (`BLUEPRINT-TECHNICAL.md`), structured JSON (`blueprint-technical.json`), and a printable PDF draft (`BRIK64-LOGIC-BLUEPRINT.pdf`). `SHA256SUMS`, `SHA256SUMS.ed25519`, and `signer-public.pem` let you verify package integrity. The per-package signature does not establish an auditor's identity or verify the source logic.
+
+For hosted verdicts, use `brik64 validate --suite brik64/suite.json --lang en --out brik64-validation` with prepared PCD cases and independent expected results. Keep that output separate from the local inventory.
+
 `mode` is `pcd_ready` when at least one `.pcd` file is found. Otherwise `mode` is `inspection_draft`.
 
 ```sh
