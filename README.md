@@ -74,7 +74,9 @@ A matching result is PASS (0), a mismatch is REJECT (1), and missing or insuffic
 
 ## Commands
 
-`check`, `validate`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, `help`.
+`check`, `validate`, `login`, `account status`, `logout`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, `help`.
+
+Run `brik64 login` to connect to [Workspace](https://workspace.brik64.tech/login). Public checks work without an account. Telemetry is off by default.
 
 Flags and exit codes: [command reference](docs/cli-reference.md). Setup: [getting started](docs/getting-started.md).
 
