@@ -17,14 +17,13 @@ BRIK64 is an evidence layer for repositories, AI-written code, and software chan
 
 Review the logic in AI-generated code before it ships.
 
-## Product flow
+## What you can do with the CLI today
 
-Import, Structure, Govern, Promote.
+1. **Map.** Run `brik64 blueprint . --mermaid` for a local inventory and a visual Logic Blueprint.
+2. **Verify.** Pick a critical decision, prepare a bounded PCD case, and check it against an expectation taken from an approved rule.
+3. **Iterate.** Give the Blueprint and the verdicts to a coding agent, review the proposed change, and rerun the checks. Keep the two packages to compare the evidence.
 
-1. **Import.** Point BRIK64 at a repository. The computational core is lifted into a bounded blueprint.
-2. **Structure.** Critical rules become dependencies a person can read.
-3. **Govern.** Constraints and evidence attach to the blueprint. Missing evidence is named.
-4. **Promote.** Review happens on the logic, before release.
+The inventory identifies source languages. It does not convert the repository into PCD or verify its behavior.
 
 ## Public concepts
 
