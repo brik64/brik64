@@ -173,12 +173,24 @@ async function fetchReal(url) {
   if (skipped(url)) return null
   // The hosted engine origin has no document at /. /health is the live probe.
   const target = url === engineOrigin ? `${engineOrigin}/health` : url
+  const zenodo = /^https:\/\/doi\.org\/10\.5281\/zenodo\.(\d+)$/.exec(target)
   const response = await fetch(target, {
-    redirect: 'follow',
+    // Verify the exact DOI registration without awaiting a third-party landing page.
+    redirect: zenodo ? 'manual' : 'follow',
     signal: AbortSignal.timeout(20000),
     headers: { 'user-agent': 'brik64-link-check' },
   })
   await response.body?.cancel()
+  if (zenodo && [301, 302, 303, 307, 308].includes(response.status)) {
+    const destination = response.headers.get('location')
+    const expected = new Set([
+      `https://zenodo.org/doi/10.5281/zenodo.${zenodo[1]}`,
+      `https://zenodo.org/records/${zenodo[1]}`,
+      `https://zenodo.org/record/${zenodo[1]}`,
+    ])
+    if (expected.has(destination)) return null
+    return `${target} did not resolve to its registered Zenodo record`
+  }
   if (!response.ok) return `${target} returned ${response.status}`
   return null
 }
