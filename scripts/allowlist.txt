@@ -49,4 +49,5 @@ scripts/allowlist.txt
 scripts/banned-words.mjs
 scripts/check-links.mjs
 scripts/leak-guard.mjs
+scripts/native-v019.mjs
 sdk/README.md

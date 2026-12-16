@@ -12,7 +12,7 @@ brik64 <command> [args] [flags]
 | `validate --suite <suite.json>` | Compare declared cases with expected results and export a Logic Blueprint |
 | `extract <root> [--cases FILE] [--out DIR] [--validate]` | Generate PCDs from reviewed source profiles |
 | `login [--no-browser]` | Connect Workspace through browser approval |
-| `account status` | Check the current Workspace session |
+| `account status [--json]` | Check the Workspace session and list projects with `--json` |
 | `logout` | Remove the local session and request revocation |
 | `init` | Create the local `.brik` project layout |
 | `audit [path]` | Check every `.pcd` file on the hosted engine |
@@ -45,7 +45,7 @@ brik64 extract . --out review
 | [Turbine No. 4](https://github.com/brik64/turbine-no-4#readme) | C | Energy in micro-watt-hours, -1 for missing, -2 for invalid |
 | [Earth, Unmuted](https://github.com/brik64/earth-unmuted#readme) | Rust | Elapsed nanoseconds at a selected sample, -1 for incompatible records |
 
-The command selects a reviewed source profile by path and verifies the relevant source revision. It reads source without executing it. Each preset supplies inputs and expectations. A PCD is generated for each supported case. The directory includes the PCDs, a JSON report, Mermaid and a PDF. Use `--cases FILE` for explicit cases in an admitted profile. Review skipped inputs and unobserved files before interpreting the result.
+The command selects a reviewed source profile by path and verifies the relevant source revision. It reads source without executing it. Each preset supplies inputs and expectations. A PCD is generated for each supported case. The directory includes the PCDs, a JSON report and Mermaid. Use `--cases FILE` for explicit cases in an admitted profile. Review skipped inputs and unobserved files before interpreting the result.
 
 Add `--validate` to send each generated PCD and expectation to hosted validation. An intentional mismatch can produce a REJECT. Exit codes are `0` for complete extraction or all PASS, `1` for a conclusive rejection, `2` for invalid usage or unsupported source and `3` for skipped or inconclusive checks. A local extraction alone records no hosted verdict.
 
@@ -70,7 +70,7 @@ brik64 version
 brik64 help check
 ```
 
-`export BRIK64_CHECK_KEY=...` is optional on official v0.1.8 builds. See [Configuration](configuration.md).
+`export BRIK64_CHECK_KEY=...` is optional on official v0.1.9 builds. See [Configuration](configuration.md).
 
 ## check
 
@@ -80,13 +80,13 @@ check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]
 
 Checks a PCD file on the hosted engine. The default origin is `https://check.brik64.tech`.
 
-Official v0.1.8 builds embed key id `public-v018` for that origin, so `check` works with no setup. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. The key is sent as a Bearer token and is never printed. The built-in key is sent only to `https://check.brik64.tech`. Other non-loopback origins need `BRIK64_CHECK_KEY`.
+Official v0.1.9 builds embed key id `public-v019` for that origin, so `check` works with no setup. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. The key is sent as a Bearer token and is never printed. The built-in key is sent only to `https://check.brik64.tech`. Other non-loopback origins need `BRIK64_CHECK_KEY`.
 
 Override the origin with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset.
 
 Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key.
 
-A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not send the file: `BRIK64_CHECK_KEY is not set.` Then: `Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.8 builds include a built-in key for https://check.brik64.tech. This build has none.`
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not send the file: `BRIK64_CHECK_KEY is not set.` Then: `Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.9 builds include a built-in key for https://check.brik64.tech. This build has none.`
 
 HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected: "The built-in key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
 
@@ -125,11 +125,11 @@ audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-
 
 Checks every `.pcd` file through the hosted engine. The default origin is `https://check.brik64.tech`.
 
-Official v0.1.8 builds embed key id `public-v018` for that origin, so `audit` works with no setup. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. The key is sent as a Bearer token and is never printed. The built-in key is sent only to `https://check.brik64.tech`. Other non-loopback origins need `BRIK64_CHECK_KEY`.
+Official v0.1.9 builds embed key id `public-v019` for that origin, so `audit` works with no setup. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. The key is sent as a Bearer token and is never printed. The built-in key is sent only to `https://check.brik64.tech`. Other non-loopback origins need `BRIK64_CHECK_KEY`.
 
 Override the origin with `--endpoint` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset.
 
-A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree: `BRIK64_CHECK_KEY is not set.` Then: `Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.8 builds include a built-in key for https://check.brik64.tech. This build has none.`
+A missing key on a non-loopback origin exits 2 with `CHK_KEY_REQUIRED` and does not walk the tree: `BRIK64_CHECK_KEY is not set.` Then: `Export BRIK64_CHECK_KEY=<your key> (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set key_env/invite_key in .brik/check-client.json. Official v0.1.9 builds include a built-in key for https://check.brik64.tech. This build has none.`
 
 HTTP 401 and 403 exit 2 with `CHK_KEY_INVALID`. When the built-in key is rejected: "The built-in key was rejected. It has probably been revoked." Run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli), or export `BRIK64_CHECK_KEY`.
 
@@ -157,7 +157,7 @@ The default path is `.`. The default output directory is `brik64-blueprint`.
 
 Writes `BRIK64_BLUEPRINT_PLAN.md`, `blueprint-report.json`, `operation-coverage.json`, and `pcd-inventory.csv`. `--mermaid` also writes `architecture-map.mmd`.
 
-In CLI v0.1.6, the output directory also includes the technical Markdown (`BLUEPRINT-TECHNICAL.md`), structured JSON (`blueprint-technical.json`), and a printable PDF draft (`BRIK64-LOGIC-BLUEPRINT.pdf`). `SHA256SUMS`, `SHA256SUMS.ed25519`, and `signer-public.pem` let you verify package integrity. The per-package signature does not establish an auditor's identity or verify the source logic.
+The local inventory includes `BLUEPRINT-TECHNICAL.md`, `blueprint-technical.json` and Mermaid diagrams. CLI v0.1.9 retires PDF generation. `SHA256SUMS`, `SHA256SUMS.ed25519`, and `signer-public.pem` let you verify package integrity. The per-package signature does not establish an auditor's identity or verify the source logic.
 
 For hosted verdicts, use `brik64 validate --suite brik64/suite.json --lang en --out brik64-validation` with prepared PCD cases and independent expected results. Keep that output separate from the local inventory.
 
@@ -319,16 +319,16 @@ brik64 version [--json]
 brik64 --version
 ```
 
-Prints the installed `@brik64/cli` version, the resolved hosted engine origin, and the key status: `set`, `missing`, or the built-in v0.1.8 label.
+Prints the installed `@brik64/cli` version, the resolved hosted engine origin, and the key status: `set`, `missing`, or the built-in v0.1.9 label.
 
 ```text
-brik64 0.1.8 (engine: hosted https://check.brik64.tech) key: set
-brik64 0.1.8 (engine: hosted https://check.brik64.tech) key: missing
+brik64 0.1.9 (engine: hosted https://check.brik64.tech) key: set
+brik64 0.1.9 (engine: hosted https://check.brik64.tech) key: missing
 ```
 
 Use `brik64 version --json` to check the built-in key identifier.
 
-`brik64 version --json` adds `engine.key_configured` and `engine.key_source` (`env`, `config`, `none`, or `builtin`). When the built-in key is active, `engine.builtin_key` is `public-v018`.
+`brik64 version --json` adds `engine.key_configured` and `engine.key_source` (`env`, `config`, `none`, or `builtin`). When the built-in key is active, `engine.builtin_key` is `public-v019`.
 
 Stop and ask for a key only when `engine.key_source` is `none`.
 
