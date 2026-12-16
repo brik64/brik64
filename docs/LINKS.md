@@ -91,3 +91,5 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | Version badge from latest CLI release | [https://img.shields.io/github/v/release/brik64/brik64?label=version&color=1D4ED8](https://img.shields.io/github/v/release/brik64/brik64?label=version&color=1D4ED8) | REAL | BRIK64 |
 | Canonical Windows installer | [https://dl.brik64.tech/install.ps1](https://dl.brik64.tech/install.ps1) | REAL | BRIK64 |
 | BRIK64 core skill | [https://github.com/brik64/skills/tree/main/skills/brik64](https://github.com/brik64/skills/tree/main/skills/brik64) | REAL | BRIK64 |
+| CLI signing workflow | [Signing](https://github.com/brik64/brik64/blob/911b6e810a25a3affa5287b2d08ed2b368bf5331/.github/workflows/sign-v019.yml) | REAL | BRIK64 |
+| CLI installation checks | [Native QA](https://github.com/brik64/brik64/blob/f3c5c928c93a33db401b134c1737795c0fd4bc82/.github/workflows/native-v019.yml) | REAL | BRIK64 |

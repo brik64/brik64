@@ -11,8 +11,6 @@
 .github/dependabot.yml
 .github/release.yml
 .github/workflows/ci.yml
-.github/workflows/native-v019.yml
-.github/workflows/sign-v019.yml
 .gitignore
 .markdownlint.yaml
 CITATION.cff
