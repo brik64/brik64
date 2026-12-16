@@ -98,6 +98,10 @@ const probes = [
   ['README.md', 'certified', 'banned word'],
   ['README.md', 'certification', 'banned word'],
   ['README.md', 'certificate', 'banned word'],
+  ['.github/workflows/sign-v019.yml', 'cosign verify-blob --certificate-identity "$IDENTITY"', null],
+  ['.github/workflows/sign-v019.yml', '--certificate-identity certificate', 'banned word'],
+  ['.github/workflows/sign-v019.yml', '--certificate-identity-extra', 'banned word'],
+  ['README.md', '--certificate-identity', 'banned word'],
   ['README.md', 'compliant', 'banned word'],
   ['README.md', 'preview', 'banned word'],
   ['README.md', 'available', 'banned word'],
@@ -165,6 +169,10 @@ export function scanFile(rel, text) {
       rule.re.lastIndex = 0
       let match
       while ((match = rule.re.exec(line)) !== null) {
+        // Only literal Cosign verification switches in the release workflow.
+        if (rel === '.github/workflows/sign-v019.yml' && match[0] === 'certificate' &&
+            match.index >= 2 && (match.index === 2 || /\s/.test(line[match.index - 3])) &&
+            /^--certificate-(?:identity|oidc-issuer|github-workflow-sha)\s/.test(line.slice(match.index - 2))) continue
         findings.push({ rel, line: index + 1, word: match[0], why: rule.why })
       }
     }

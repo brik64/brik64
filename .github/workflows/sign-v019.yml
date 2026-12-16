@@ -1,0 +1,57 @@
+name: Sign CLI v0.1.9
+on:
+  push:
+    branches: [release/019-updates]
+    paths: [.github/workflows/sign-v019.yml]
+permissions: {}
+jobs:
+  sign:
+    if: github.repository == 'brik64/brik64' && github.ref == 'refs/heads/release/019-updates'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch only the six pinned draft files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage signatures
+          cd stage
+          get() {
+            gh api "repos/brik64/brik64/releases/assets/$1" -H 'Accept: application/octet-stream' > "$2"
+          }
+          get 888795793 SHA256SUMS.txt
+          echo '15d886451c6efd2bdbda9acd6ed0e686d814ea5fbbaceea8ea09109c83227bc5  SHA256SUMS.txt' | sha256sum -c -
+          get 888795781 brik64-cli-v0.1.9-darwin-arm64.tar.gz
+          get 888795780 brik64-cli-v0.1.9-darwin-x64.tar.gz
+          get 888795779 brik64-cli-v0.1.9-linux-arm64.tar.gz
+          get 888795784 brik64-cli-v0.1.9-linux-x64.tar.gz
+          get 888795850 brik64-cli-v0.1.9-windows-x64.zip
+          sha256sum -c SHA256SUMS.txt
+      - name: Verify the signing tool
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/sigstore/cosign/releases/download/v2.6.1/cosign-linux-amd64 -o cosign
+          echo '064954c5d8c7e3b28188eee5b1727b31c411550bc5fefd41aa672d3c761d103a  cosign' | sha256sum -c -
+          chmod +x cosign
+      - name: Sign and verify each file against the exact workflow revision
+        env:
+          IDENTITY: https://github.com/${{ github.workflow_ref }}
+        run: |
+          set -euo pipefail
+          for f in stage/*; do
+            bundle="signatures/$(basename "$f").sigstore.json"
+            ./cosign sign-blob --yes --bundle "$bundle" "$f"
+            ./cosign verify-blob --bundle "$bundle" --certificate-identity "$IDENTITY" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+              --certificate-github-workflow-sha "$GITHUB_SHA" "$f"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v019-signatures
+          path: signatures/*.sigstore.json
+          retention-days: 7
+          if-no-files-found: error
