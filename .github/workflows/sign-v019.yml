@@ -10,18 +10,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: read
+      contents: none
       id-token: write
     steps:
       - name: Fetch only the six pinned draft files
         env:
-          GH_TOKEN: ${{ github.token }}
+          DRAFT_LINKS: ${{ secrets.V019_DRAFT_LINKS }}
         run: |
           set -euo pipefail
           mkdir stage signatures
           cd stage
           get() {
-            gh api "repos/brik64/brik64/releases/assets/$1" -H 'Accept: application/octet-stream' > "$2"
+            local url
+            url=$(jq -er --arg key "$1" '.[$key]' <<< "$DRAFT_LINKS")
+            [[ "$url" == https://release-assets.githubusercontent.com/* ]]
+            echo "::add-mask::$url"
+            curl --fail --silent --retry 2 "$url" -o "$2"
           }
           get 888795793 SHA256SUMS.txt
           echo '15d886451c6efd2bdbda9acd6ed0e686d814ea5fbbaceea8ea09109c83227bc5  SHA256SUMS.txt' | sha256sum -c -
