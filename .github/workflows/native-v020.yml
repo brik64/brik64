@@ -1,0 +1,102 @@
+name: Native install smoke v0.2.0
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [native-v020]
+    paths:
+      - .github/workflows/native-v020.yml
+      - scripts/native-v020.mjs
+      - install/install.sh
+      - install/install.ps1
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            target: darwin-arm64
+          - os: macos-13
+            target: darwin-x64
+          - os: ubuntu-24.04
+            target: linux-x64
+          - os: ubuntu-24.04-arm
+            target: linux-arm64
+          - os: windows-2022
+            target: windows-x64
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26.13.0'
+
+      - name: Fetch the reviewed v0.2.0 package
+        env:
+          NATIVE_LINKS: ${{ secrets.V020_NATIVE_LINKS }}
+          MANIFEST_SHA256: c088cb3ca62fda81d7b8cd8aff6603f7a1947b3cc4151b8f01234cdaa4e25626
+          TARGET: ${{ matrix.target }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p stage prior
+          export TARGET
+          node --input-type=module <<'NODE'
+          const fs = require('node:fs')
+          const crypto = require('node:crypto')
+          const target = process.env.TARGET
+          const links = JSON.parse(process.env.NATIVE_LINKS || '{}')
+          const names = [
+            'SHA256SUMS.txt',
+            `brik64-cli-v0.2.0-${target}${target === 'windows-x64' ? '.zip' : '.tar.gz'}`
+          ]
+          const digest = data => crypto.createHash('sha256').update(data).digest('hex')
+          for (const name of names) {
+            const url = links[name]
+            if (!/^https:\/\/release-assets\.githubusercontent\.com\//.test(url)) throw new Error(`invalid asset URL for ${name}`)
+            const response = await fetch(url)
+            if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`)
+            fs.writeFileSync(`stage/${name}`, Buffer.from(await response.arrayBuffer()), {mode: 0o600})
+          }
+          const manifest = fs.readFileSync('stage/SHA256SUMS.txt')
+          if (digest(manifest) !== process.env.MANIFEST_SHA256) throw new Error('manifest digest mismatch')
+          const archive = names[1]
+          const expected = manifest.toString().split('\n').find(line => line.endsWith(`  ${archive}`))?.split('  ')[0]
+          if (!expected || digest(fs.readFileSync(`stage/${archive}`)) !== expected) throw new Error(`${archive}: digest mismatch`)
+          NODE
+
+      - name: Fetch the public v0.1.9 rollback package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          gh release download v0.1.9 --repo brik64/brik64 --pattern 'SHA256SUMS.txt' --pattern "brik64-cli-v0.1.9-${TARGET}.*" --dir prior --clobber
+          test -s prior/SHA256SUMS.txt
+
+      - name: Verify install, rollback, Blueprint export and PDF removal
+        env:
+          TARGET: ${{ matrix.target }}
+          V020_MANIFEST_SHA256: c088cb3ca62fda81d7b8cd8aff6603f7a1947b3cc4151b8f01234cdaa4e25626
+        run: node scripts/native-v020.mjs
+
+      - name: Upload bounded test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-v020-${{ matrix.target }}
+          path: |
+            stage/SHA256SUMS.txt
+            prior/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
