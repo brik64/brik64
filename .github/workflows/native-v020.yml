@@ -21,9 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-15
             target: darwin-arm64
-          - os: macos-13
+          - os: macos-15-intel
             target: darwin-x64
           - os: ubuntu-24.04
             target: linux-x64
@@ -51,8 +51,8 @@ jobs:
           mkdir -p stage prior
           export TARGET
           node --input-type=module <<'NODE'
-          const fs = require('node:fs')
-          const crypto = require('node:crypto')
+          import fs from 'node:fs'
+          import crypto from 'node:crypto'
           const target = process.env.TARGET
           const links = JSON.parse(process.env.NATIVE_LINKS || '{}')
           const names = [
