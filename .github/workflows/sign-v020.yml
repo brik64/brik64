@@ -1,0 +1,74 @@
+name: Sign reviewed CLI v0.2.0
+on:
+  push:
+    branches: [release/020-updates]
+    paths: [.github/workflows/sign-v020.yml]
+permissions: {}
+jobs:
+  sign:
+    if: github.repository == 'brik64/brik64' && github.ref == 'refs/heads/release/020-updates'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: none
+      id-token: write
+    steps:
+      - name: Fetch and verify the complete release set
+        env:
+          DRAFT_LINKS: ${{ secrets.V020_DRAFT_LINKS }}
+          MANIFEST_SHA256: 'c088cb3ca62fda81d7b8cd8aff6603f7a1947b3cc4151b8f01234cdaa4e25626'
+        run: |
+          set -euo pipefail
+          umask 077
+          export LC_ALL=C
+          [[ "$MANIFEST_SHA256" =~ ^[a-f0-9]{64}$ ]] || exit 1
+          mkdir stage signatures
+          cd stage
+          get() {
+            local url
+            url=$(jq -er --arg key "$1" '.[$key] | select(type=="string" and test("^https://release-assets[.]githubusercontent[.]com/") and (test("[[:space:][:cntrl:]]")|not))' <<< "$DRAFT_LINKS")
+            curl -q --proto '=https' --fail --silent --retry 2 --max-time 60 --max-filesize 67108864 --output "$1" -- "$url"
+          }
+          get SHA256SUMS.txt
+          printf '%s  SHA256SUMS.txt\n' "$MANIFEST_SHA256" | sha256sum -c - || exit 1
+          for platform in darwin-arm64 darwin-x64 linux-arm64 linux-x64 windows-x64; do
+            suffix=tar.gz
+            if [[ "$platform" == windows-x64 ]]; then suffix=zip; fi
+            get "brik64-cli-v0.2.0-$platform.$suffix"
+          done
+          unset DRAFT_LINKS
+          sha256sum brik64-cli-* > ../observed
+          cmp ../observed SHA256SUMS.txt
+      - name: Verify the signing tool
+        run: |
+          set -euo pipefail
+          curl -q --proto '=https' --proto-redir '=https' -fsSL --retry 3 https://github.com/sigstore/cosign/releases/download/v2.6.1/cosign-linux-amd64 -o cosign
+          echo '064954c5d8c7e3b28188eee5b1727b31c411550bc5fefd41aa672d3c761d103a  cosign' | sha256sum -c - || exit 1
+          chmod +x cosign
+      - name: Sign and verify all six files
+        env:
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+          MANIFEST_SHA256: 'c088cb3ca62fda81d7b8cd8aff6603f7a1947b3cc4151b8f01234cdaa4e25626'
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          [[ "$WORKFLOW_REF" == 'brik64/brik64/.github/workflows/sign-v020.yml@refs/heads/release/020-updates' ]] || exit 1
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
+          printf '%s  stage/SHA256SUMS.txt\n' "$MANIFEST_SHA256" | sha256sum -c - || exit 1
+          (cd stage && sha256sum brik64-cli-*) > observed
+          cmp observed stage/SHA256SUMS.txt
+          files=(stage/SHA256SUMS.txt stage/brik64-cli-*)
+          [[ ${#files[@]} == 6 ]] || exit 1
+          for file in "${files[@]}"; do
+            bundle="signatures/${file##*/}.sigstore.json"
+            ./cosign sign-blob --yes --bundle "$bundle" "$file"
+            ./cosign verify-blob --bundle "$bundle" --certificate-identity "https://github.com/$WORKFLOW_REF" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+              --certificate-github-workflow-sha "$GITHUB_SHA" "$file"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v020-signatures
+          path: signatures/*.sigstore.json
+          retention-days: 7
+          if-no-files-found: error
