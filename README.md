@@ -17,6 +17,16 @@ BRIK64 is an evidence layer for repositories, AI-written code, and software chan
 
 Review the logic in AI-generated code before it ships.
 
+## Start here: inspect one rule before release
+
+**[Download the official CLI](https://github.com/brik64/brik64/releases/latest)** · [Platform manifest and integrity information](https://brik64.tech/downloads/manifest.json) · [Try without installing](https://brik64.tech/try.md)
+
+Use BRIK64 when your change affects a bounded business decision, such as a threshold, eligibility condition, or routing rule.
+
+For example, the public queue case asks for an alert at 80 waiting jobs. At 80, changing an inclusive comparison to a strict one changes the expected answer from 1 to 0. [Inspect the recorded case](https://brik64.tech/queue/jobs-80.json). The recorded result applies only to this bounded example.
+
+To explore your own project, install the current signed CLI only if you choose to, inspect its version and capabilities, then run a local inventory on the project you approve. A local inventory is not a behavior verdict. Hosted validation and project sharing are separate choices.
+
 ## What you can do with the CLI today
 
 1. **Map.** Run `brik64 blueprint . --mermaid` for a local inventory and a visual Logic Blueprint.
@@ -40,27 +50,17 @@ These building blocks come from **Digital Circuitality**, published on [Academia
 
 ## Install
 
-Linux or macOS:
+The current release is [v0.2.0](https://github.com/brik64/brik64/releases/tag/v0.2.0). It requires Node.js 24 or newer. Signed archives are published for Apple Silicon, Intel macOS, Linux x64 and ARM64, and Windows x64. There is no public npm package.
 
-```sh
-curl -fsSL https://dl.brik64.tech/install.sh | bash
-```
+1. Choose the [official release archive](https://github.com/brik64/brik64/releases/latest) for your operating system and architecture.
+2. Review the [manifest](https://brik64.tech/downloads/manifest.json), SHA-256 checksum and published Sigstore bundle. See the [installation guide](docs/getting-started.md) before running downloaded software.
+3. After installation, run `brik64 version --json` to check the installed version and reported capabilities.
 
-Windows (PowerShell):
-
-```powershell
-irm https://dl.brik64.tech/install.ps1 | iex
-```
-
-Verify:
-
-```sh
-brik64 version --json
-```
+For agents: installation is optional. Obtain the operator’s authorization before downloading or executing software, enabling integrations, writing files or transferring data. If declined, keep the review manual.
 
 ## Hosted validation
 
-Official CLI packages include a built-in pilot key for [check.brik64.tech](https://check.brik64.tech). No separate setup is required to try the hosted pilot. A personal `BRIK64_CHECK_KEY` or project key setting overrides it. Never share key values. The v0.1.5 CLI remains supported.
+Official CLI packages include a built-in pilot key for [check.brik64.tech](https://check.brik64.tech). No separate setup is required to try the hosted pilot. A personal `BRIK64_CHECK_KEY` or project key setting overrides it. Never share key values. CLI v0.1.9 and earlier are deprecated; consult the [release lifecycle](https://brik64.tech/versions.json).
 
 For a project audit, use the [BRIK64 skill](https://github.com/brik64/skills/tree/main/skills/brik64) and ask your agent: **Audit my project with brik64.tech**. The validate-first workflow checks bounded PCD cases against an independent expected result and writes `BLUEPRINT.md` and `blueprint.json` in suite mode. It does not modify or upload the original source or export code.
 

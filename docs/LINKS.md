@@ -93,3 +93,11 @@ The link check does not fetch <https://x.com/brik64tech> or <https://ub.academia
 | BRIK64 core skill | [https://github.com/brik64/skills/tree/main/skills/brik64](https://github.com/brik64/skills/tree/main/skills/brik64) | REAL | BRIK64 |
 | CLI signing workflow | [Signing](https://github.com/brik64/brik64/blob/911b6e810a25a3affa5287b2d08ed2b368bf5331/.github/workflows/sign-v019.yml) | REAL | BRIK64 |
 | CLI installation checks | [Native QA](https://github.com/brik64/brik64/blob/f3c5c928c93a33db401b134c1737795c0fd4bc82/.github/workflows/native-v019.yml) | REAL | BRIK64 |
+| CLI download page | [https://brik64.tech/downloads/](https://brik64.tech/downloads/) | REAL | BRIK64 |
+| Current platform manifest | [https://brik64.tech/downloads/manifest.json](https://brik64.tech/downloads/manifest.json) | REAL | BRIK64 |
+| Platform capabilities | [https://brik64.tech/platform/availability/](https://brik64.tech/platform/availability/) | REAL | BRIK64 |
+| Recorded 80-job case | [https://brik64.tech/queue/jobs-80.json](https://brik64.tech/queue/jobs-80.json) | REAL | BRIK64 |
+| Release integrity | [https://brik64.tech/trust/integrity.md](https://brik64.tech/trust/integrity.md) | REAL | BRIK64 |
+| Recorded queue example | [https://brik64.tech/try.md](https://brik64.tech/try.md) | REAL | BRIK64 |
+| CLI lifecycle | [https://brik64.tech/versions.json](https://brik64.tech/versions.json) | REAL | BRIK64 |
+| CLI v0.2.0 signed release | [https://github.com/brik64/brik64/releases/tag/v0.2.0](https://github.com/brik64/brik64/releases/tag/v0.2.0) | REAL | BRIK64 |

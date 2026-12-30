@@ -1,62 +1,36 @@
 # Getting started
 
-BRIK64 CLI v0.1.2 sends `.pcd` files to the hosted engine at [https://check.brik64.tech](https://check.brik64.tech). There is no local engine.
+The published BRIK64 CLI v0.2.0 requires Node.js 24 or newer. Check [CLI lifecycle](https://brik64.tech/versions.json) and the [official release manifest](https://brik64.tech/downloads/manifest.json) for the current version and package inventory.
 
-## Install
+## Try without installing
 
-Linux or macOS:
+[Inspect the queue rule at the threshold](https://brik64.tech/try.md). The public page shows recorded results for a bounded integer rule: an alert is expected when 80 jobs are waiting. It does not evaluate your repository.
 
-```sh
-curl -fsSL https://dl.brik64.tech/install.sh | bash
-```
+## Choose a package
 
-Windows (PowerShell):
+- [Official signed GitHub releases](https://github.com/brik64/brik64/releases/latest)
+- [Downloads and setup guide](https://brik64.tech/downloads/)
+- [Release integrity](https://brik64.tech/trust/integrity.md)
 
-```powershell
-irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
-```
+Select Apple Silicon, Intel macOS, Linux x64 or ARM64, or Windows x64 as appropriate. Review the official installer instructions and checksum; the installer checks SHA-256 but does not itself verify the Sigstore signature. Review the signature bundle independently before running downloaded software. There is no public npm package.
 
-## Verify
+Once installed, inspect its reported version and capabilities:
 
 ```sh
 brik64 version --json
 ```
 
-## Key
+## First local inventory
 
-Official v0.1.3 builds embed key id `public-v013`. `check` and `audit` work on [https://check.brik64.tech](https://check.brik64.tech) with no setup. That key is sent only to that origin and is never printed.
+With permission to inspect the selected project and create the local output, use `brik64 blueprint . --mermaid` in that project. This inventories sources and produces a visual blueprint; it does not prove behavior or automatically convert the whole repository to PCD.
 
-`BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, always takes priority. Request your own key at [brik64.tech/contact?intent=access](https://brik64.tech/contact?intent=access) or [contact@brik64.tech](mailto:contact@brik64.tech). Page: [https://brik64.tech/contact](https://brik64.tech/contact).
-
-```sh
-brik64 version --json
-```
-
-`brik64 --version` prints `key: set`, `key: missing`, or `key:` plus the built-in v0.1.3 label (the middle word of `public-v013`, then `(v0.1.3)`). JSON reports `engine.key_configured` and `engine.key_source` (`env`, `config`, `none`, or that same word). When the built-in key is active, `engine.builtin_key` is `public-v013`.
-
-Stop and ask for a key only when `engine.key_source` is `none`. A rejected built-in key exits 2 with `CHK_KEY_INVALID` and tells you to run `brik64 update` or see [https://brik64.tech/cli](https://brik64.tech/cli). Exact text: [Configuration](configuration.md).
-
-## Audit a repository
-
-```sh
-brik64 init
-brik64 blueprint . --mermaid
-```
-
-Write `.pcd` files in `.brik/pcd/`.
-
-```sh
-brik64 audit . --json
-```
-
-Source code is never uploaded. Only `.pcd` files are sent.
-
-`init` and `blueprint` do not call the network and do not read a check key. `audit` and `check` use the hosted engine. Results are checked against rules R1-R9 (v0.1). This is not a claim of correctness.
+For a bounded logic review, start from an approved rule, list allowed inputs, and determine expected outputs independently. The [agent audit guide](https://brik64.tech/agents/audit.md) describes the optional validation workflow. Hosted validation sends rendered PCD cases and expected outcomes to the hosted engine; obtain separate authorization before transmitting data. PASS, REJECT and INCONCLUSIVE refer only to the submitted cases.
 
 ## Next
 
-- [Command reference](cli-reference.md)
-- [Configuration](configuration.md)
-- [Agent skills 0.1.2](https://github.com/brik64/skills#readme)
-- [Use cases](use-cases.md)
+- [CLI reference](cli-reference.md)
+- [Official agent skills](https://github.com/brik64/skills#readme)
+- [Platform availability](https://brik64.tech/platform/availability/)
 - [Changelog](CHANGELOG.md)
+
+Telemetry is optional and off by default. Installation, account creation and integration setup are voluntary.
